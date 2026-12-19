@@ -1,382 +1,443 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Brendon &amp; Jess · Fourie × Mapstone</title>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brendon &amp; Jess: Fourie or Mapstone?</title>
+<meta name="description" content="Brendon Fourie and Jess Mapstone are getting married at Khotso Lodge, Underberg, on 5 to 7 May 2028. Their guests choose the surname.">
+<meta property="og:title" content="Brendon &amp; Jess are getting married">
+<meta property="og:description" content="5 to 7 May 2028 at Khotso Lodge, Underberg. Fourie or Mapstone? You choose the surname.">
+<meta property="og:image" content="https://bfourie8495-arch.github.io/fourie-mapstone-wedding/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I now pronounce you Mr and Mrs, with the surname left blank, beside a watercolour of the hills near Underberg">
+<meta property="og:url" content="https://bfourie8495-arch.github.io/fourie-mapstone-wedding/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="icon" href="assets/arms-joined.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-/* Layout: one long invitation page. Split blue/yellow hero with countdown, sticky nav, then content sections on a warm paper ground, RSVP form near the end. */
-:root{
-  /* Shweshwe palette: indigo print on cream, ochre and protea accents. Team blue/yellow only on team elements. */
-  --bg:#F7F4EE; --surface:#ffffff; --fg:#1B2550; --muted:#5a6078; --line:#E2DCCF;
-  --indigo:#24356B; --indigo-deep:#17224A; --ochre:#C8902A; --protea:#C2546E; --sage:#6F8A6A; --cream:#F7F4EE;
-  --blue:#142456; --midnight:#142456; --canary:#F2B705; --ink:#17150F; --f-argent:#ECE8DF; --m-argent:#F3EEE2; --accent:#9A6A12;
-  --slab:"Young Serif", Georgia, "Times New Roman", serif;
-  --cond:"Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-  --body:"Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
-  --print-f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' fill='%23142456'/%3E%3Cpath d='M0 0L32 32M-16 16L16 48M16 -16L48 16' stroke='%23D9A63A' stroke-width='5'/%3E%3Cpath d='M0 0L32 32M-16 16L16 48M16 -16L48 16' stroke='%23142456' stroke-width='1'/%3E%3Ccircle cx='8' cy='24' r='1.6' fill='%23ECE8DF'/%3E%3Ccircle cx='24' cy='8' r='1.6' fill='%23ECE8DF'/%3E%3C/svg%3E");
-  --print-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Crect width='28' height='28' fill='%23F2B705'/%3E%3Cpath d='M5 16L14 8L23 16' fill='none' stroke='%2317150F' stroke-width='3'/%3E%3Ccircle cx='0' cy='28' r='2' fill='%2317150F'/%3E%3Ccircle cx='28' cy='28' r='2' fill='%2317150F'/%3E%3Ccircle cx='14' cy='22' r='1.4' fill='%23F3EEE2'/%3E%3C/svg%3E");
+/* The wedding page: an invitation on card stock. The officiant's line leads, with the surname left blank,
+   and watercolours of Underberg carry the colour. */
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
 
+/* Header: section links on wide screens, a menu on narrow ones */
+.sec-links{list-style:none;margin:0;padding:0}
+.menu-btn{display:inline-flex;align-items:center;gap:4px;font:inherit;font-family:var(--sans);font-size:.9375rem;color:var(--ink);background:none;border:0;border-radius:8px;padding:8px 4px;min-height:36px;cursor:pointer}
+.menu-btn::after{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--chev) center/16px no-repeat;mask:var(--chev) center/16px no-repeat;transition:transform .18s var(--ease)}
+.menu-btn[aria-expanded="true"]::after{transform:rotate(180deg)}
+@media (max-width:1023px){
+  .sec-links{display:none}
+  .sec-links.open{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:4px var(--gutter) 12px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .sec-links li + li{border-top:1px solid var(--rule)}
+  .masthead nav .sec-links a{display:block;padding:12px 0;font-size:1rem;color:var(--ink)}
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10152B;--surface:#18203D;--fg:#EEEAE0;--muted:#A9AEC4;--line:#2A3358;--accent:#E2AE4E;--protea:#E07A92;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10152B;--surface:#18203D;--fg:#EEEAE0;--muted:#A9AEC4;--line:#2A3358;--accent:#E2AE4E;--protea:#E07A92;color-scheme:dark}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
-h1,h2,h3{margin:0;text-wrap:balance;line-height:1.02}
-h2{font-family:var(--slab);font-weight:400;font-size:clamp(2rem,5vw,3rem)}
-h3{font-family:var(--cond);font-weight:700;font-size:1.35rem;text-transform:uppercase;letter-spacing:.04em}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
-.label{font-family:var(--cond);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.82rem;color:var(--accent)}
-.lede{color:var(--muted);max-width:62ch;font-size:1.08rem}
-section{padding-block:80px 0;scroll-margin-top:60px}
-section > .wrap{display:grid;gap:22px}
-
-/* hero: indigo shweshwe print */
-.shweshwe{background-color:var(--indigo);background-image:
-  radial-gradient(circle,rgba(255,255,255,.85) 1.6px,transparent 2.2px),
-  radial-gradient(circle,rgba(255,255,255,.35) 1px,transparent 1.6px),
-  linear-gradient(45deg,transparent 47%,rgba(255,255,255,.18) 48% 52%,transparent 53%),
-  linear-gradient(-45deg,transparent 47%,rgba(255,255,255,.18) 48% 52%,transparent 53%);
-  background-size:28px 28px,28px 28px,28px 28px,28px 28px;background-position:0 0,14px 14px,0 0,0 0}
-.hero{display:grid;place-items:center;padding:72px 20px;min-height:520px}
-.hero .card{background:var(--cream);color:#1B2550;border-radius:22px;padding:40px 32px 30px;text-align:center;display:grid;gap:14px;justify-items:center;width:min(640px,100%);box-shadow:0 0 0 8px rgba(247,244,238,.25),0 24px 50px rgba(0,0,0,.3);border-top:10px solid var(--ochre)}
-.hero .kicker{font-family:var(--cond);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;color:#8a5f12}
-.hero h1{font-family:var(--slab);font-weight:400;font-size:clamp(2.4rem,8vw,4.4rem);line-height:1;color:var(--indigo)}
-.hero h1 .x{color:var(--protea);font-size:.7em;vertical-align:.12em;padding-inline:.1em}
-.teams{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.tchip{display:inline-flex;align-items:center;gap:8px;font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 14px;border-radius:999px;font-size:1rem}
-.tchip.f{background:var(--print-f);color:#fff}
-.tchip svg{width:18px;height:auto}
-.tchip b{font-weight:700;padding:1px 6px;border-radius:3px}
-.tchip.f b{background:var(--f-argent);color:var(--midnight)}
-.tchip.m b{background:var(--m-argent);color:var(--ink)}
-.tchip.m{background:var(--print-m);color:var(--ink)}
-.tchip.vs{background:transparent;color:#5a6078;font-style:normal;padding-inline:2px}
-.hero .d{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:#1B2550}
-.count{display:flex;justify-content:center;gap:22px;font-variant-numeric:tabular-nums;padding-top:6px;border-top:1px solid #E2DCCF;width:100%}
-.count div{display:grid;justify-items:center}
-.count b{font-family:var(--slab);font-weight:400;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1;color:var(--indigo)}
-.count span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#5a6078}
-.band{height:10px;background:repeating-linear-gradient(90deg,var(--ochre) 0 24px,var(--protea) 24px 36px,var(--sage) 36px 48px,var(--indigo) 48px 60px)}
-
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center;padding-block:12px}
-nav a{font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.88rem;text-decoration:none;color:var(--muted)}
-nav a:hover,nav a:focus-visible{color:var(--fg)}
-nav a.rsvp{color:var(--protea)}
-
-/* sides */
-.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.side{border-radius:16px;padding:24px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
-.side svg{width:72px;height:auto;grid-row:span 3;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
-.side > *:not(svg){justify-self:start;padding:2px 10px;border-radius:4px}
-.side.f{background:var(--print-f)}
-.side.f > *:not(svg){background:var(--f-argent);color:var(--midnight)}
-.side.m{background:var(--print-m)}
-.side.m > *:not(svg){background:var(--m-argent);color:var(--ink)}
-.side .t{font-family:var(--slab);font-size:2rem;line-height:1.1}
-.side q{font-family:var(--cond);font-weight:700;font-size:1.3rem;text-transform:uppercase;quotes:none}
-
-/* schedule */
-.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.day{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px;align-content:start}
-.day .dt{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:var(--muted)}
-.day ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.day li{display:grid;grid-template-columns:3.4rem 1fr;gap:8px;font-size:.97rem}
-.day li time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
-
-/* games */
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.game{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;background:var(--surface)}
-.game p{color:var(--muted);font-size:.95rem}
-.game.gold{background:linear-gradient(135deg,#3a2c05,#140f03);color:#fff1c4;border-color:#b8860b}
-.game.gold p{color:#e0cf98}
-
-/* info */
-.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start;min-width:0}
-.box ul{margin:0;padding-left:1.1em;display:grid;gap:4px;color:var(--muted)}
-.box p{color:var(--muted)}
-
-/* rsvp */
-form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:20px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:grid;gap:6px;min-width:0}
-label,.legend{font-weight:600;font-size:.95rem}
-input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.opt span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.93rem;background:var(--bg)}
-.opt input:checked + span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.opt input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
-.hint{font-size:.85rem;color:var(--muted)}
-button{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:1.05rem;background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:14px 28px;cursor:pointer;justify-self:start}
-.done{border-radius:12px;padding:16px 18px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid var(--accent)}
-
-details{border-bottom:1px solid var(--line);padding-block:14px}
-summary{cursor:pointer;font-weight:600}
-details p{color:var(--muted);margin-top:8px}
-footer{margin-top:80px;padding-block:56px;text-align:center;color:#F7F4EE;font-size:.9rem}
-footer b{font-family:var(--slab);font-weight:400;font-size:1.4rem;display:block;margin-bottom:6px}
-footer span{background:var(--indigo);padding:4px 10px;border-radius:6px}
-
-@media (max-width:760px){
-  .days,.info,.sides,.row{grid-template-columns:1fr}
+@media (min-width:1024px){
+  .menu-btn{display:none}
+  .sec-links{display:flex;gap:24px}
 }
-@media (max-width:560px){
-  .hero{padding:40px 16px;min-height:0}
-  .hero .card{padding:28px 18px 22px}
-  form{padding:20px}
+
+/* Hero: the valley painted round the headline. On narrower screens the painting follows the actions. */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--paper)}
+.hero-text{position:relative;z-index:1;display:grid;justify-items:start;padding-block:48px 24px}
+/* on a phone the first line just fits: about ten times the type size */
+.vow{font-size:clamp(2rem,calc((100vw - 40px) / 10),2.25rem);line-height:1.08;letter-spacing:-.01em}
+.candidates{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:20px;font-family:var(--sans);font-size:1rem}
+.candidates span{display:inline-flex;align-items:center;gap:8px}
+.candidates img{width:20px;height:auto;display:block}
+.candidates .or{color:var(--ink-3)}
+.intro{margin-top:24px;font-size:1.125rem;line-height:1.6;color:var(--ink-2);max-width:34rem}
+.when{margin-top:20px;font-family:var(--sans);font-size:1rem;line-height:1.5}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.scene img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+@media (min-width:640px){.vow{font-size:3rem}}
+/* The scene: at least 900px tall so the headline, intro and buttons always sit on the calm paper,
+   anchored left so a narrower window crops the painted side, never the calm one */
+@media (min-width:1200px){
+  .hero{min-height:max(900px,min(calc(100vh - var(--bar)),62.5vw));min-height:max(900px,min(calc(100svh - var(--bar)),62.5vw))}
+  .hero-text{padding-block:80px 64px}
+  .vow{font-size:4rem;line-height:1.04;letter-spacing:-.02em}
+  .intro{font-size:1.25rem;line-height:1.5;max-width:32rem}
+  .scene{position:absolute;inset:0;z-index:0}
+  .scene img{width:100%;height:100%;object-fit:cover;object-position:0 100%}
+}
+
+/* Sections: heading in the margin, content beside it, a hairline between sections */
+.section > .wrap{position:relative;padding-block:64px}
+.section > .wrap::before{content:"";position:absolute;inset:0 var(--gutter) auto;border-top:1px solid var(--rule)}
+.hero + .section > .wrap::before{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 64px;align-items:start}
+.side-head{display:grid;gap:12px;position:sticky;top:calc(var(--bar) + 32px)}
+.prose{display:grid;gap:16px;max-width:36em}
+.prose p{font-size:1.125rem;line-height:1.65}
+@media (min-width:1024px){.section > .wrap{padding-block:96px}}
+
+/* The weekend: each day painted, then its programme */
+.days{display:grid;gap:64px}
+.day{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);grid-template-areas:"fig fig" "head list";gap:16px 32px}
+.day h3{grid-area:head}
+.day .when{display:block;margin-top:4px;font-family:var(--sans);font-size:.9375rem;color:var(--ink-2)}
+.day figure{grid-area:fig}
+.day figure img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.day ol{grid-area:list;list-style:none;padding:0;display:grid;gap:8px}
+.day li{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:12px;line-height:1.5}
+.day time{font-family:var(--sans);font-size:.9375rem;font-variant-numeric:tabular-nums;color:var(--ink-2);padding-top:2px}
+.after{margin-top:40px}
+
+/* The games */
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.games dt{font-size:1.375rem;line-height:1.25;margin-bottom:8px}
+.games dd{color:var(--ink-2);line-height:1.6}
+.games .egg{grid-column:1 / -1;padding-top:32px;border-top:1px solid var(--rule)}
+.games .egg dd{max-width:36em}
+
+/* Practical information */
+.practical{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}
+.practical h3{font-size:1.375rem;margin-bottom:8px}
+.practical p,.practical li{color:var(--ink-2);line-height:1.6}
+.practical ul{padding-left:20px;display:grid;gap:4px}
+.practical .links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font-family:var(--sans);font-size:.9375rem}
+.practical .links a{color:var(--ink)}
+.dress{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
+.dress dt{font-family:var(--sans);font-weight:500;font-size:.9375rem;padding-top:2px}
+.dress dd{color:var(--ink-2)}
+
+/* Questions */
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-size:1.25rem;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:18px;height:18px;background:var(--ink-2);-webkit-mask:var(--chev) center/18px no-repeat;mask:var(--chev) center/18px no-repeat;transition:transform .18s var(--ease)}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq details p{color:var(--ink-2);padding:0 0 20px;max-width:36em}
+
+/* RSVP */
+form.rsvp{display:grid;gap:32px;max-width:40rem}
+.rsvp fieldset{border:0;margin:0;padding:0;min-width:0}
+.rsvp legend{float:left;width:100%;padding:0;margin-bottom:12px;font-family:var(--sans);font-weight:500;font-size:.9375rem}
+.rsvp legend + *{clear:both}
+.big-q legend{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.field{display:grid;gap:8px;min-width:0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice,.tick{position:relative;display:flex;align-items:center;gap:12px;font-family:var(--sans);font-weight:500;font-size:1rem;background:var(--card);border:1px solid var(--control);border-radius:8px;padding:12px 16px;min-height:52px;cursor:pointer;
+  transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.choice:hover,.tick:hover{border-color:var(--ink-2)}
+.choice input,.tick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice i,.tick i{flex:none;width:20px;height:20px;border:1.5px solid var(--control);border-radius:50%}
+.tick i{border-radius:4px}
+.tick.dot i{border-radius:50%}
+.choice:has(input:checked),.tick:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice input:checked + i,.tick.dot input:checked + i{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 4px var(--card)}
+.tick input:checked + i{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.choice:has(input:focus-visible),.tick:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:2px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px}
+.ticks .tick{min-height:44px;padding:8px 16px}
+.coming{display:grid;gap:32px;padding-top:32px;border-top:1px solid var(--rule)}
+.rsvp .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.form-err{color:var(--err);font-family:var(--sans);font-weight:500;font-size:.9375rem}
+.done{display:grid;gap:16px;justify-items:start;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 24px}
+.done p{font-size:1.125rem}
+
+/* Footer: the couple, with the surname still blank */
+.site-foot{border-top:1px solid var(--rule)}
+.site-foot .foot{display:grid;gap:8px;justify-items:center;text-align:center;padding-block:48px 64px}
+.site-foot .names{font-size:1.75rem;line-height:1.2}
+.site-foot .where{font-family:var(--sans);font-size:.9375rem;color:var(--ink-2)}
+.site-foot .links{display:flex;gap:24px;margin-top:8px;font-family:var(--sans);font-size:.9375rem}
+
+@media (max-width:859px){
+  .two{grid-template-columns:1fr}
+  .side-head{position:static}
+}
+@media (max-width:639px){
+  .games,.practical,.grid2,.choices{grid-template-columns:1fr}
+  .day{grid-template-columns:1fr;grid-template-areas:"fig" "head" "list";gap:12px}
+  .days{gap:48px}
 }
 </style>
 </head><body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="shieldClip"><path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z"/></clipPath>
-  <symbol id="arms-f" viewBox="0 0 100 110">
-    <g clip-path="url(#shieldClip)">
-      <rect width="100" height="110" fill="#D9A63A"/>
-      <g transform="rotate(45 50 60)">
-        <rect x="-40" y="-40" width="12" height="200" fill="#142456"/><rect x="-16" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="8" y="-40" width="12" height="200" fill="#142456"/><rect x="32" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="56" y="-40" width="12" height="200" fill="#142456"/><rect x="80" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="104" y="-40" width="12" height="200" fill="#142456"/><rect x="128" y="-40" width="12" height="200" fill="#142456"/>
-      </g>
-      <rect x="0" y="0" width="100" height="32" fill="#ECE8DF"/>
-      <polygon points="50,9 52.6,13.2 57.5,12.5 56.2,17 60,20 56.2,23 57.5,27.5 52.6,26.8 50,31 47.4,26.8 42.5,27.5 43.8,23 40,20 43.8,17 42.5,12.5 47.4,13.2" fill="#B8322A"/>
-      <circle cx="50" cy="20" r="4.6" fill="#D2483D"/>
-    </g>
-    <path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z" fill="none" stroke="#142456" stroke-width="3"/>
-    <path d="M8 32H92" stroke="#142456" stroke-width="2"/>
-  </symbol>
-  <symbol id="fleur" viewBox="0 0 100 80">
-    <path d="M50 4C58 18 60 32 50 48C40 32 42 18 50 4Z"/>
-    <path d="M46 48C30 46 18 34 24 22C28 16 36 18 36 26C34 22 28 24 30 30C32 38 40 42 46 42Z"/>
-    <path d="M54 48C70 46 82 34 76 22C72 16 64 18 64 26C66 22 72 24 70 30C68 38 60 42 54 42Z"/>
-    <rect x="30" y="46" width="40" height="7" rx="2"/>
-    <path d="M44 53L40 70L50 63L60 70L56 53Z"/>
-  </symbol>
-  <symbol id="arms-m" viewBox="0 0 100 110">
-    <g clip-path="url(#shieldClip)">
-      <rect width="100" height="110" fill="#F2B705"/>
-      <path d="M0 76L50 38L100 76V94L50 56L0 94Z" fill="#17150F"/>
-      <polygon points="28,14 30.6,21.4 38.5,21.5 32.2,26.3 34.5,33.9 28,29.4 21.5,33.9 23.8,26.3 17.5,21.5 25.4,21.4" fill="#17150F"/>
-      <polygon points="72,14 74.6,21.4 82.5,21.5 76.2,26.3 78.5,33.9 72,29.4 65.5,33.9 67.8,26.3 61.5,21.5 69.4,21.4" fill="#17150F"/>
-      <svg x="34" y="66" width="32" height="26" viewBox="0 0 100 80" fill="#17150F"><use href="#fleur"/></svg>
-    </g>
-    <path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z" fill="none" stroke="#17150F" stroke-width="3"/>
-  </symbol>
-</defs></svg>
-<header class="hero shweshwe">
-  <div class="card">
-    <span class="kicker">Brendon &amp; Jess invite you to the Surname Showdown</span>
-    <h1>Fourie <span class="x">×</span> Mapstone</h1>
-    <div class="teams"><span class="tchip f"><svg viewBox="0 0 100 110" aria-hidden="true"><use href="#arms-f"/></svg><b>Team Fourie</b></span><span class="tchip vs">vs</span><span class="tchip m"><svg viewBox="0 0 100 110" aria-hidden="true"><use href="#arms-m"/></svg><b>Team Mapstone</b></span></div>
-    <span class="d">5 – 7 May 2028 · Khotso Lodge, Underberg</span>
-    <div class="count" id="count" aria-label="Countdown to the wedding">
-      <div><b id="cd-d">–</b><span>days</span></div>
-      <div><b id="cd-h">–</b><span>hours</span></div>
-      <div><b id="cd-m">–</b><span>min</span></div>
-    </div>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="home" href="#top"><img src="assets/arms-joined.svg" alt="" width="20" height="23">Brendon &amp; Jess</a>
+    <nav aria-label="Site">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="sec-links">Menu</button>
+      <ul class="sec-links" id="sec-links">
+        <li><a href="#weekend">The weekend</a></li>
+        <li><a href="#games">The games</a></li>
+        <li><a href="#travel">Getting there</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="leaderboard.html">Scores</a></li>
+      </ul>
+      <a class="btn quiet small" href="#rsvp">RSVP</a>
+    </nav>
   </div>
 </header>
-<div class="band" aria-hidden="true"></div>
 
-<nav aria-label="Sections"><div class="wrap">
-  <a href="#story">The idea</a><a href="#weekend">Weekend</a><a href="#games">Games</a><a href="#travel">Getting there</a><a href="#stay">Stay</a><a href="#faq">FAQ</a><a href="leaderboard.html">Leaderboard</a><a href="#rsvp" class="rsvp">RSVP</a>
-</div></nav>
-
-<section id="story"><div class="wrap">
-  <div class="label">You’re invited</div>
-  <h2>One wedding. Two surnames. Only one survives.</h2>
-  <p class="lede">Brendon and Jess are getting married, and we can’t agree whose surname wins. So we’re letting you decide. Join us for a long weekend in the southern Drakensberg where Team Fourie and Team Mapstone battle it out across speeches, a pub quiz, field games and one very sneaky golden egg. The winning name is revealed at the ceremony on Sunday, when the officiant says “I now pronounce you Mr and Mrs…”.</p>
-  <div class="sides">
-    <div class="side f"><svg viewBox="0 0 100 110" role="img" aria-label="Fourie family arms"><use href="#arms-f"/></svg><span class="t">Fourie</span><q>Fast &amp; Fourie-ous</q><p>Blue and gold, from the family crest.</p></div>
-    <div class="side m"><svg viewBox="0 0 100 110" role="img" aria-label="Mapstone family arms"><use href="#arms-m"/></svg><span class="t">Mapstone</span><q>Set in Stone</q><p>Gold and black, from the family crest.</p></div>
+<main id="top">
+<section class="hero" aria-labelledby="vow">
+  <div class="wrap hero-text">
+    <h1 class="vow" id="vow">I now pronounce you<br> Mr &amp; Mrs <span class="blank"><span class="sr">(the surname is decided at the ceremony)</span></span></h1>
+    <p class="candidates"><span><img src="assets/arms-fourie.svg" alt="" width="20" height="23">Fourie</span><span class="or">or</span><span><img src="assets/arms-mapstone.svg" alt="" width="20" height="23">Mapstone</span></p>
+    <p class="intro">Brendon Fourie and Jess Mapstone are getting married, and they can’t agree whose surname to take. You’ll settle it over a long weekend of games in the southern Drakensberg, and the officiant will announce the winner at the ceremony.</p>
+    <p class="when">Friday 5 to Sunday 7 May 2028<br>Khotso Lodge, Underberg</p>
+    <p class="actions"><a class="btn" href="#rsvp">RSVP by 31 January</a><a class="btn quiet" href="#how">How it works</a></p>
   </div>
-  <p class="hint">You’ll find out which team you’re on when you open your goody bag at check-in. Family plays for their own surname; everyone else gets drafted.</p>
-</div></section>
+  <picture class="scene">
+    <source media="(min-width:1200px)" srcset="assets/scenes/valley.webp" width="2400" height="1350">
+    <img src="assets/scenes/valley-band.webp" width="1400" height="653" alt="Watercolour of the gold grass hills near Underberg under a wide May sky" fetchpriority="high">
+  </picture>
+</section>
 
-<section id="weekend"><div class="wrap">
-  <div class="label">The weekend</div>
-  <h2>Three days in the Berg</h2>
-  <div class="days">
-    <div class="day"><span class="dt">Friday 5 May</span><h3>Rally Night</h3>
-      <ol><li><time>14:00</time>Arrive, check in, pitch tents, open goody bags</li><li><time>17:00</time>Sundowners by the fire</li><li><time>18:30</time>Dinner</li><li><time>19:30</time>Rally speeches, then the General Election</li><li><time>20:00</time>Pub quiz</li><li><time>21:45</time>Drinking games</li></ol></div>
-    <div class="day"><span class="dt">Saturday 6 May</span><h3>Games Day</h3>
-      <ol><li><time>07:00</time>5 km run or walk</li><li><time>08:00</time>Bacon and egg rolls</li><li><time>10:30</time>Touch rugby, tug of war</li><li><time>13:30</time>Capture the flag</li><li><time>17:30</time>Reception drinks</li><li><time>18:30</time>Dinner, speeches, party</li></ol></div>
-    <div class="day"><span class="dt">Sunday 7 May</span><h3>The Reveal</h3>
-      <ol><li><time>10:00</time>Coffee and gathering</li><li><time>10:30</time>Ceremony and surname reveal</li><li><time>11:15</time>Brunch</li><li><time>13:00</time>Farewells</li></ol></div>
-  </div>
-  <p class="hint">Times are a guide and may shift a little closer to the date.</p>
-</div></section>
-
-<section id="games"><div class="wrap">
-  <div class="label">The competition</div>
-  <h2>How you win it for your side</h2>
-  <div class="games">
-    <div class="game"><h3>General Election</h3><p>Friday night after the speeches. Secret ballot for the best surname. You can vote for the other side, if they’ve earned it.</p></div>
-    <div class="game"><h3>Pub Quiz</h3><p>Six rounds, including how well you know the couple and each family’s trivia about the other.</p></div>
-    <div class="game"><h3>Field Games</h3><p>5 km run, touch rugby, tug of war and capture the flag. Everyone plays at least two events.</p></div>
-    <div class="game"><h3>Party Games</h3><p>Flip cup, beer pong and more. Every drinking game has a non-alcoholic option that scores the same.</p></div>
-    <div class="game gold"><h3>The Golden Egg</h3><p>Everyone gets a golden egg to wear all weekend. Protect yours, steal theirs, and bring them back to your team’s nest. No tackling.</p></div>
-  </div>
-</div></section>
-
-<section id="travel"><div class="wrap">
-  <div class="label">Getting there</div>
-  <h2>Khotso Lodge, Underberg</h2>
-  <div class="info">
-    <div class="box"><h3>By road</h3>
-      <ul><li>From Durban: about 2.5–3 hours via the N3 and R617.</li><li>From Pietermaritzburg: about 2 hours.</li><li>From Johannesburg: about 6 hours.</li><li>Fill up in Underberg; the last stretch is on farm roads.</li></ul>
-    </div>
-    <div class="box"><h3>Flying in</h3>
-      <p>Fly into King Shaka International (Durban) and hire a car or join the shared shuttle. Tell us in your RSVP if you’d use a shuttle and we’ll organise one if there’s enough interest.</p>
+<section class="section" id="how">
+  <div class="wrap two">
+    <h2 class="side-head">How it works</h2>
+    <div class="prose">
+      <p>Everyone plays for a team. Family plays for its own surname. Friends are drafted by the two captains in February 2028, and you’ll find out which team you’re on when you open your goody bag at check-in.</p>
+      <p>Every game earns points for your team, and the scores are live on the <a href="leaderboard.html">scoreboard</a> until lunchtime on Saturday. Then the scoreboard goes dark, and the officiant announces the winning surname at the ceremony on Sunday.</p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section id="stay"><div class="wrap">
-  <div class="label">Where to stay</div>
-  <h2>Camp or cosy up</h2>
-  <div class="info">
-    <div class="box"><h3>Camping</h3><p>Most of us will be camping. Khotso’s campsite has hosted 150 people at once, right by the river. Bring your tent and the warmest sleeping bag you own: May nights in Underberg get close to freezing. Camping rates will be shared once confirmed with the lodge.</p></div>
-    <div class="box"><h3>Beds</h3><p>Khotso has about 50 beds: a log cabin for up to 20 and rondavels and lodge rooms for about 30. These will go fast, so tell us in your RSVP if you need a bed. There are also guesthouses in Underberg town, a short drive away.</p></div>
-    <div class="box"><h3>What to pack</h3><ul><li>Warm layers, beanie and gloves for evenings</li><li>Trainers for game day, plus a change of clothes</li><li>Sunscreen and a hat (the mountain sun is strong)</li><li>Something nice for Saturday night and Sunday</li><li>Headlamp or torch</li></ul></div>
-    <div class="box"><h3>Dress code</h3><ul><li>Friday: casual and warm</li><li>Saturday day: sports kit in your team colours</li><li>Saturday night: smart casual, party ready</li><li>Sunday ceremony: Sunday best (layers welcome)</li></ul></div>
+<section class="section" id="weekend">
+  <div class="wrap two">
+    <h2 class="side-head">The weekend</h2>
+    <div>
+      <div class="days">
+        <div class="day">
+          <h3>Rally night<span class="when">Friday 5 May</span></h3>
+          <figure><img src="assets/scenes/friday.webp" width="1600" height="768" alt="Watercolour of a dam near Underberg at night, under the stars, with a fire by the water" loading="lazy" decoding="async"></figure>
+          <ol><li><time>14:00</time><span>Arrive, check in, pitch tents and open your goody bag</span></li><li><time>17:00</time><span>Sundowners by the fire</span></li><li><time>18:30</time><span>Dinner</span></li><li><time>19:30</time><span>Rally speeches, then the General Election</span></li><li><time>20:00</time><span>Pub quiz</span></li><li><time>21:45</time><span>Drinking games</span></li></ol>
+        </div>
+        <div class="day">
+          <h3>Games day<span class="when">Saturday 6 May</span></h3>
+          <figure><img src="assets/scenes/saturday.webp" width="1600" height="640" alt="Watercolour of gold grassland and a farm track in the hills near Underberg" loading="lazy" decoding="async"></figure>
+          <ol><li><time>07:00</time><span>5 km run or walk</span></li><li><time>08:00</time><span>Bacon and egg rolls</span></li><li><time>10:30</time><span>Touch rugby and tug of war</span></li><li><time>13:30</time><span>Capture the flag</span></li><li><time>17:30</time><span>Reception drinks</span></li><li><time>18:30</time><span>Dinner, speeches and the party</span></li></ol>
+        </div>
+        <div class="day">
+          <h3>The reveal<span class="when">Sunday 7 May</span></h3>
+          <figure><img src="assets/scenes/sunday.webp" width="1600" height="960" alt="Watercolour of a dam near Underberg with green hills reflected in the water" loading="lazy" decoding="async"></figure>
+          <ol><li><time>10:00</time><span>Coffee and gathering</span></li><li><time>10:30</time><span>The ceremony and the surname reveal</span></li><li><time>11:15</time><span>Brunch</span></li><li><time>13:00</time><span>Farewells</span></li></ol>
+        </div>
+      </div>
+      <p class="hint after">Times are a guide and may move a little closer to the date</p>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="rsvp"><div class="wrap">
-  <div class="label">RSVP</div>
-  <h2>Are you in?</h2>
-  <p class="lede">Please reply by <strong>31 January 2028</strong>. One form per person, so we can get team numbers and kit sizes right.</p>
-  <form id="rsvp-form" novalidate>
-    <div class="row">
-      <div class="field"><label for="f-name">Full name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
-    </div>
-    <div class="row">
-      <div class="field"><label for="f-phone">Mobile</label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
-      <div class="field"><label for="f-side">How do you know us?</label>
-        <select id="f-side" name="side"><option value="">Choose one</option><option>Fourie family</option><option>Mapstone family</option><option>Friend</option><option>Plus-one of a guest</option></select></div>
-    </div>
-    <fieldset><span class="legend" id="lg-att">Will you be there?</span>
-      <div class="opts" role="radiogroup" aria-labelledby="lg-att">
-        <label class="opt"><input type="radio" id="att-yes" name="attending" value="yes" required><span>Wouldn’t miss it</span></label>
-        <label class="opt"><input type="radio" id="att-no" name="attending" value="no"><span>Sadly can’t make it</span></label>
-      </div></fieldset>
-    <fieldset id="days-set"><span class="legend" id="lg-days">Which days?</span>
-      <div class="opts" aria-labelledby="lg-days">
-        <label class="opt"><input type="checkbox" id="d-fri" name="days" value="Fri" checked><span>Friday</span></label>
-        <label class="opt"><input type="checkbox" id="d-sat" name="days" value="Sat" checked><span>Saturday</span></label>
-        <label class="opt"><input type="checkbox" id="d-sun" name="days" value="Sun" checked><span>Sunday</span></label>
-      </div></fieldset>
-    <div class="row">
-      <div class="field"><label for="f-stay">Where will you sleep?</label>
-        <select id="f-stay" name="stay"><option value="">Choose one</option><option>Camping</option><option>Lodge room</option><option>Staying nearby</option><option>Not sure yet</option></select></div>
-      <div class="field"><label for="f-size">T-shirt size</label>
-        <select id="f-size" name="size"><option value="">Choose one</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>Kids</option></select></div>
-    </div>
-    <div class="row">
-      <div class="field"><label for="f-diet">Dietary needs</label><input type="text" id="f-diet" name="diet" placeholder="Vegetarian, allergies, halaal…"></div>
-      <div class="field"><label for="f-kids">Kids coming with you</label><input type="text" id="f-kids" name="kids" placeholder="Names and ages, if any"></div>
-    </div>
-    <fieldset><span class="legend" id="lg-run">Up for the 5 km run on Saturday morning?</span>
-      <div class="opts" aria-labelledby="lg-run">
-        <label class="opt"><input type="radio" id="run-run" name="run" value="run"><span>Running it</span></label>
-        <label class="opt"><input type="radio" id="run-walk" name="run" value="walk"><span>Walking it</span></label>
-        <label class="opt"><input type="radio" id="run-cheer" name="run" value="cheer"><span>Cheering with coffee</span></label>
-      </div></fieldset>
-    <div class="row">
-      <div class="field"><label for="f-shuttle">Would you use a shuttle from Durban?</label>
-        <select id="f-shuttle" name="shuttle"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No, I’m driving</option></select></div>
-      <div class="field"><label for="f-song">A song that gets you on the dance floor</label><input type="text" id="f-song" name="song"></div>
-    </div>
-    <div class="field"><label for="f-note">Anything else?</label><textarea id="f-note" name="note" rows="3"></textarea></div>
-    <p class="hint" id="f-err" role="alert" hidden></p>
-    <button type="submit" id="f-submit">Send RSVP</button>
-    <div class="done" id="f-done" hidden></div>
-  </form>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <div class="label">Questions</div>
-  <h2>Good to know</h2>
-  <div>
-    <details><summary>Do I have to compete?</summary><p>Not at all. There are cheering, refereeing and scorekeeping jobs too, and the Golden Egg is about sneakiness, not fitness.</p></details>
-    <details><summary>Can I choose my team?</summary><p>Family plays for their own surname. Everyone else gets drafted by the captains in February 2028. Bribes to the captains are welcome but not guaranteed to work.</p></details>
-    <details><summary>Are kids welcome?</summary><p>Yes. Kids get their own events that still score points for their team.</p></details>
-    <details><summary>Can I bring a plus-one?</summary><p>If your invitation names a plus-one, yes. Ask them to fill in their own RSVP so they get their own kit.</p></details>
-    <details><summary>What about gifts?</summary><p>Your company for the weekend is the gift. Registry details, if any, will be added here closer to the time.</p></details>
-    <details><summary>What if the weather turns?</summary><p>Every outdoor event has an indoor backup. Pack warm either way.</p></details>
+<section class="section" id="games">
+  <div class="wrap two">
+    <h2 class="side-head">The games</h2>
+    <dl class="games">
+      <div><dt>General Election</dt><dd>Friday night, straight after the speeches. A secret ballot for the better surname, and you can vote for the other side if they’ve earned it.</dd></div>
+      <div><dt>Pub quiz</dt><dd>Six rounds on Friday night. They include how well you know the couple, and each family’s trivia about the other.</dd></div>
+      <div><dt>Field games</dt><dd>The 5 km run, touch rugby, tug of war and capture the flag. Everyone plays at least two events.</dd></div>
+      <div><dt>Party games</dt><dd>Flip cup, beer pong and more. Every drinking game has a non-alcoholic option that scores the same.</dd></div>
+      <div class="egg"><dt>The Golden Egg</dt><dd>Everyone gets a golden egg to wear all weekend. Protect yours, steal theirs, and bring them back to your team’s nest. No tackling.</dd></div>
+    </dl>
   </div>
-</div></section>
+</section>
 
-<div class="band" aria-hidden="true"></div>
-<footer class="shweshwe foot"><b><span>Brendon &amp; Jess</span></b><span>5 – 7 May 2028 · Khotso Lodge, Underberg</span></footer>
+<section class="section" id="travel">
+  <div class="wrap two">
+    <h2 class="side-head">Getting there and staying over</h2>
+    <div class="practical">
+      <div>
+        <h3>By road</h3>
+        <ul><li>From Durban: about 2½ to 3 hours, on the N3 and R617</li><li>From Pietermaritzburg: about 2 hours</li><li>From Johannesburg: about 6 hours</li><li>Fill up in Underberg, because the last stretch is on farm roads</li></ul>
+        <p class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Khotso+Lodge+Underberg" rel="noopener">Open in Google Maps</a><a href="https://www.khotso.co.za/" rel="noopener">Khotso Lodge website</a></p>
+      </div>
+      <div>
+        <h3>Flying in</h3>
+        <p>Fly into King Shaka International in Durban, then hire a car or take the shared shuttle. Tell us in your RSVP if you’d use the shuttle, and we’ll run one if enough people want it.</p>
+      </div>
+      <div id="stay">
+        <h3>Camping</h3>
+        <p>Most of us will camp. Khotso’s campsite is right by the river and has hosted 150 people at once. Bring your tent and the warmest sleeping bag you own, because May nights in Underberg get close to freezing. We’ll share camping rates once the lodge confirms them.</p>
+      </div>
+      <div>
+        <h3>Beds</h3>
+        <p>Khotso has about 50 beds: a log cabin that sleeps 20, and rondavels and lodge rooms for about 30 more. They’ll go fast, so tell us in your RSVP if you need one. There are guesthouses in Underberg town, a short drive away.</p>
+      </div>
+      <div>
+        <h3>What to pack</h3>
+        <ul><li>Warm layers, a beanie and gloves for the evenings</li><li>Trainers for games day, and a change of clothes</li><li>Sunscreen and a hat, because the mountain sun is strong</li><li>Something smart for Saturday night and Sunday</li><li>A headlamp or torch</li></ul>
+      </div>
+      <div>
+        <h3>What to wear</h3>
+        <dl class="dress"><dt>Friday</dt><dd>Casual and warm</dd><dt>Saturday</dt><dd>Sports kit by day, in the team colours from your goody bag</dd><dt>Saturday night</dt><dd>Smart casual, ready to party</dd><dt>Sunday</dt><dd>Sunday best, layers welcome</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap two">
+    <h2 class="side-head">Questions</h2>
+    <div class="faq">
+      <details><summary>Do I have to compete?</summary><p>Not at all. There are cheering, refereeing and scorekeeping jobs too, and the Golden Egg is about sneakiness, not fitness.</p></details>
+      <details><summary>Can I choose my team?</summary><p>Family plays for its own surname. Everyone else is drafted by the captains in February 2028. Bribing a captain is allowed, but it isn’t guaranteed to work.</p></details>
+      <details><summary>Are kids welcome?</summary><p>Yes. Kids get their own events, and those still score points for their team.</p></details>
+      <details><summary>Can I bring a plus-one?</summary><p>If your invitation names a plus-one, yes. Ask them to send their own RSVP so they get their own kit.</p></details>
+      <details><summary>What about gifts?</summary><p>Your company for the weekend is the gift. If we set up a registry, we’ll add it here closer to the time.</p></details>
+      <details><summary>What if the weather turns?</summary><p>Every outdoor event has a wet-weather plan. Pack warm either way.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rsvp">
+  <div class="wrap two">
+    <div class="side-head">
+      <h2>RSVP</h2>
+      <p class="hint">Please reply by 31 January 2028. Send one reply per person, so everyone gets their own kit. When you’ve sent yours, you can reply for someone else straight away.</p>
+    </div>
+    <form class="rsvp" id="rsvp-form" novalidate>
+      <fieldset class="big-q">
+        <legend>Will you be there?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" id="att-yes" name="attending" value="yes" required><i></i>Wouldn’t miss it</label>
+          <label class="choice"><input type="radio" id="att-no" name="attending" value="no"><i></i>Sadly can’t make it</label>
+        </div>
+      </fieldset>
+      <div class="grid2">
+        <div class="field"><label for="f-name">Full name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="f-phone">Mobile <span class="hint">(optional)</span></label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+        <div class="field"><label for="f-side">How do you know us?</label>
+          <select id="f-side" name="side"><option value="">Choose one</option><option>Fourie family</option><option>Mapstone family</option><option>Friend</option><option>Plus-one of a guest</option></select></div>
+      </div>
+      <fieldset class="coming" id="coming" hidden disabled>
+        <legend class="sr">Your weekend</legend>
+        <fieldset>
+          <legend>Which days are you coming?</legend>
+          <div class="ticks">
+            <label class="tick"><input type="checkbox" id="d-fri" name="days" value="Fri" checked><i></i>Friday</label>
+            <label class="tick"><input type="checkbox" id="d-sat" name="days" value="Sat" checked><i></i>Saturday</label>
+            <label class="tick"><input type="checkbox" id="d-sun" name="days" value="Sun" checked><i></i>Sunday</label>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <div class="field"><label for="f-stay">Where will you sleep?</label>
+            <select id="f-stay" name="stay"><option value="">Choose one</option><option>Camping</option><option>Lodge room</option><option>Staying nearby</option><option>Not sure yet</option></select></div>
+          <div class="field"><label for="f-size">T-shirt size</label>
+            <select id="f-size" name="size"><option value="">Choose one</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>Kids</option></select></div>
+          <div class="field"><label for="f-diet">Dietary needs</label><input type="text" id="f-diet" name="diet" placeholder="Vegetarian, allergies, halaal"></div>
+          <div class="field"><label for="f-kids">Kids coming with you</label><input type="text" id="f-kids" name="kids" placeholder="Names and ages"></div>
+        </div>
+        <fieldset>
+          <legend>The 5 km run on Saturday morning</legend>
+          <div class="ticks">
+            <label class="tick dot"><input type="radio" id="run-run" name="run" value="run"><i></i>Running it</label>
+            <label class="tick dot"><input type="radio" id="run-walk" name="run" value="walk"><i></i>Walking it</label>
+            <label class="tick dot"><input type="radio" id="run-cheer" name="run" value="cheer"><i></i>Cheering with coffee</label>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <div class="field"><label for="f-shuttle">Would you use a shuttle from Durban?</label>
+            <select id="f-shuttle" name="shuttle"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No, I’m driving</option></select></div>
+          <div class="field"><label for="f-song">A song that gets you dancing</label><input type="text" id="f-song" name="song"></div>
+        </div>
+      </fieldset>
+      <div class="field"><label for="f-note">Anything else we should know?</label><textarea id="f-note" name="note" rows="3"></textarea></div>
+      <p class="form-err" id="f-err" role="alert" hidden></p>
+      <div class="actions"><button class="btn" type="submit" id="f-submit">Send RSVP</button></div>
+      <div class="done" id="f-done" role="status" hidden><p id="f-done-text"></p><button class="btn quiet small" type="button" id="f-again">Reply for someone else</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <p class="names">Brendon &amp; Jess <span class="blank" aria-hidden="true"></span></p>
+    <p class="where">5 to 7 May 2028, Khotso Lodge, Underberg</p>
+    <p class="links"><a href="leaderboard.html">Scores</a><a href="captains.html">Captains’ room</a></p>
+  </div>
+</footer>
 
 <script src="assets/config.js"></script>
 <script>
 const RSVP_ENDPOINT = (window.WEDDING_API || "").trim();
 
-(function countdown(){
-  const target = new Date("2028-05-05T14:00:00+02:00").getTime();
-  const d = document.getElementById("cd-d"), h = document.getElementById("cd-h"), m = document.getElementById("cd-m");
-  function tick(){
-    let ms = Math.max(0, target - Date.now());
-    const days = Math.floor(ms / 864e5); ms -= days * 864e5;
-    const hrs = Math.floor(ms / 36e5); ms -= hrs * 36e5;
-    d.textContent = days; h.textContent = hrs; m.textContent = Math.floor(ms / 6e4);
-  }
-  tick(); setInterval(tick, 30000);
+// The section menu on narrow screens
+(function menu(){
+  const btn = document.getElementById("menu-btn"), links = document.getElementById("sec-links");
+  const set = open => { btn.setAttribute("aria-expanded", String(open)); links.classList.toggle("open", open); };
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  links.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { set(false); btn.focus(); } });
+  document.addEventListener("click", e => { if (!e.target.closest(".masthead nav")) set(false); });
 })();
 
 (function rsvp(){
   const form = document.getElementById("rsvp-form");
-  const err = document.getElementById("f-err"), done = document.getElementById("f-done"), btn = document.getElementById("f-submit");
-  const daysSet = document.getElementById("days-set");
-  form.addEventListener("change", e => {
-    if (e.target.name === "attending") daysSet.hidden = e.target.value === "no";
-  });
+  const err = document.getElementById("f-err"), done = document.getElementById("f-done"), doneText = document.getElementById("f-done-text");
+  const btn = document.getElementById("f-submit"), again = document.getElementById("f-again");
+  const coming = document.getElementById("coming");
+
+  // The weekend questions only matter to people who are coming. A disabled fieldset is left out of the reply.
+  function showComing(){
+    const yes = form.querySelector('input[name="attending"]:checked')?.value === "yes";
+    coming.hidden = !yes; coming.disabled = !yes;
+  }
+  form.addEventListener("change", e => { if (e.target.name === "attending") showComing(); });
+
+  function list(items){ return items.length < 2 ? items.join("") : items.slice(0, -1).join(", ") + " and " + items[items.length - 1]; }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     err.hidden = true;
     const fd = new FormData(form);
     const missing = [];
-    if (!fd.get("name")?.trim()) missing.push("your name");
-    if (!/^\S+@\S+\.\S+$/.test(fd.get("email") || "")) missing.push("a valid email");
-    if (!fd.get("attending")) missing.push("whether you’re coming");
-    if (missing.length){ err.textContent = "Please add " + missing.join(", ") + "."; err.hidden = false; return; }
+    if (!fd.get("attending")) missing.push(["tell us whether you’re coming", "att-yes"]);
+    if (!fd.get("name")?.trim()) missing.push(["add your name", "f-name"]);
+    if (!/^\S+@\S+\.\S+$/.test((fd.get("email") || "").trim())) missing.push(["add a valid email address", "f-email"]);
+    ["f-name", "f-email"].forEach(id => document.getElementById(id).removeAttribute("aria-invalid"));
+    if (missing.length){
+      missing.forEach(([, id]) => { if (id !== "att-yes") document.getElementById(id).setAttribute("aria-invalid", "true"); });
+      err.textContent = "Please " + list(missing.map(m => m[0]));
+      err.hidden = false;
+      document.getElementById(missing[0][1]).focus();
+      return;
+    }
     const data = Object.fromEntries(fd.entries());
     data.days = fd.getAll("days").join(", ");
     data.submitted = new Date().toISOString();
-    const first = data.name.trim().split(" ")[0];
+    const first = data.name.trim().split(/\s+/)[0];
     if (!RSVP_ENDPOINT){
-      done.textContent = "Preview only: this RSVP was not sent anywhere. Once the RSVP sheet is connected, " + first + "’s reply will land in the couple’s spreadsheet.";
-      done.hidden = false; return;
+      doneText.textContent = "Preview only: this RSVP wasn’t sent anywhere. Once the RSVP sheet is connected, " + first + "’s reply will go straight into the couple’s spreadsheet.";
+      again.hidden = true; done.hidden = false; return;
     }
     btn.disabled = true; btn.textContent = "Sending…";
     try{
       const res = await fetch(RSVP_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action: "rsvp" }, data)) });
       const out = await res.json();
       if (!out.ok) throw new Error(out.error);
-      form.querySelectorAll("input,select,textarea,button").forEach(el => el.disabled = true);
-      done.textContent = data.attending === "yes"
-        ? "Thanks " + first + ", you’re on the list. Start training. Your team will be revealed at check-in."
-        : "Thanks " + first + ". We’ll miss you, and we’ll raise a glass for you.";
-      done.hidden = false;
-      btn.textContent = "Sent";
+      form.querySelectorAll("input,select,textarea").forEach(el => el.disabled = true);
+      btn.hidden = true;
+      doneText.textContent = data.attending === "yes"
+        ? "Thanks, " + first + ". You’re on the list. You’ll find out your team when you open your goody bag."
+        : "Thanks, " + first + ". We’ll miss you, and we’ll raise a glass to you.";
+      again.hidden = false; done.hidden = false;
+      done.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }catch(_){
-      err.textContent = "That didn’t send. Check your connection and try again.";
+      err.textContent = "Your RSVP didn’t send. Check your connection and try again.";
       err.hidden = false;
+    }finally{
       btn.disabled = false; btn.textContent = "Send RSVP";
     }
+  });
+
+  // Reply for someone else: keep the shared answers (side, coming, days, where you're sleeping, shuttle), clear the personal ones.
+  again.addEventListener("click", () => {
+    form.querySelectorAll("input,select,textarea").forEach(el => el.disabled = false);
+    ["f-name", "f-email", "f-phone", "f-size", "f-diet", "f-kids", "f-song", "f-note"].forEach(id => { document.getElementById(id).value = ""; });
+    form.querySelectorAll('input[name="run"]').forEach(r => r.checked = false);
+    showComing();
+    done.hidden = true; btn.hidden = false;
+    document.getElementById("f-name").focus();
   });
 })();
 </script>

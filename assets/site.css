@@ -1,0 +1,113 @@
+/* Shared by all three pages.
+
+   Direction: Underberg in May, on card stock. Text is indigo ink, the one accent is the gold of the
+   winter grass, and team colours appear only where a team is meant. The richness lives in the
+   watercolours and the scoreboard, so the chrome stays quiet. The signature is the gold blank in
+   "Mr & Mrs ______", wherever the surname is still undecided.
+
+   Type: Libre Caslon Text for words people read, Archivo for the machinery (times, scores, buttons,
+   forms), weights 400 and 500. Spacing sits on a 4px grid.
+
+   The design passes follow unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
+
+:root{
+  --paper:#FBFAF6;          /* card stock: the page */
+  --card:#FFFFFF;           /* inputs and raised surfaces */
+  --raised:#F1F0EA;         /* quiet fill: hovered rows, the segmented control */
+  --ink:#1B2550;            /* indigo ink, primary text */
+  --ink-2:#4B5274;          /* secondary text */
+  --ink-3:#646985;          /* muted: meta and captions only */
+  --rule:rgba(27,37,80,.1); /* hairlines */
+  --control:#84899F;        /* outlines of inputs and quiet buttons, 3:1 against the page */
+  --gold:#D9A63A;           /* the accent: the blank, the current page, the selected tab */
+  --gold-ink:#8A5F10;       /* gold dark enough to read as text */
+  --fourie:#142456;         /* Fourie: ink blue and gold */
+  --fourie-on:#F1ECDD;
+  --mapstone:#F2B705;       /* Mapstone: gold and black */
+  --sable:#17150F;
+  --ok:#2C6A43;
+  --err:#A8281E;
+  --focus:var(--ink);
+  --serif:"Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --wrap:1120px;
+  --gutter:20px;
+  --bar:56px;
+  /* lucide chevron-down, drawn with the text colour through a mask */
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+@media (min-width:640px){:root{--gutter:32px}}
+@media (min-width:1024px){:root{--gutter:40px}}
+
+*,*::before,*::after{box-sizing:border-box}
+/* Author display rules used to beat the hidden attribute and keep hidden things on screen. */
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.6;font-kerning:normal;font-variant-numeric:lining-nums}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+h1,h2,h3{font-weight:400;line-height:1.15;text-wrap:balance}
+h2{font-size:2rem;letter-spacing:-.01em}
+h3{font-size:1.5rem;line-height:1.25}
+@media (min-width:1024px){h2{font-size:2.5rem}}
+a{color:inherit;text-decoration-color:rgba(27,37,80,.35);text-decoration-thickness:1px;text-underline-offset:.2em;transition:text-decoration-color .15s var(--ease),color .15s var(--ease)}
+a:hover{text-decoration-color:currentColor}
+img{max-width:100%}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* The signature: a gold writing line where the surname will go */
+.blank{display:inline-block;width:3em;height:.7em;border-bottom:max(2px,.06em) solid var(--gold);margin-left:.04em}
+
+/* Header, shared. Plain card stock with a hairline under it. */
+.masthead{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.masthead .bar{display:flex;align-items:center;gap:16px;min-height:var(--bar)}
+.home{display:inline-flex;align-items:center;gap:8px;font-size:1.125rem;line-height:1;text-decoration:none;white-space:nowrap;margin-right:auto}
+.home img{width:20px;height:auto;display:block}
+.masthead nav{display:flex;align-items:center;gap:24px;font-family:var(--sans);font-size:.9375rem}
+.masthead nav a:not(.btn){color:var(--ink-2);text-decoration:none;padding-block:8px}
+.masthead nav a:not(.btn):hover{color:var(--ink)}
+.masthead nav a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:8px}
+
+/* Buttons: ink for the one primary action, white with an outline for the rest */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:500;font-size:1rem;line-height:1.25;
+  background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:8px;padding:12px 20px;min-height:48px;cursor:pointer;text-decoration:none;
+  transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#2A3567;border-color:#2A3567}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.quiet{background:var(--card);color:var(--ink);border-color:var(--control)}
+.btn.quiet:hover{border-color:var(--ink)}
+.btn.small{min-height:36px;padding:8px 16px;font-size:.9375rem}
+.btn.danger{background:var(--card);color:var(--err);border-color:currentColor}
+.btn.danger:hover{background:#FBEFED}
+
+/* Forms */
+label,.legend{font-family:var(--sans);font-weight:500;font-size:.9375rem;line-height:1.35}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=search],input[type=password],select,textarea{
+  font:inherit;font-family:var(--sans);font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--control);border-radius:8px;padding:12px;width:100%;min-height:48px;
+  transition:border-color .15s var(--ease)}
+textarea{min-height:0;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--ink-3)}
+input:hover,select:hover,textarea:hover{border-color:var(--ink-2)}
+input[aria-invalid="true"]{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.hint{font-family:var(--sans);font-size:.875rem;line-height:1.5;color:var(--ink-2)}
+
+/* Notices and toasts */
+.notice{font-family:var(--sans);font-size:.9375rem;line-height:1.5;background:var(--raised);border-radius:8px;padding:12px 16px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.9375rem;line-height:1.4;padding:12px 16px;border-radius:8px;z-index:50;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.toast:empty{padding:0;box-shadow:none}
+.toast.err{background:var(--err)}
+
+/* Team marks: a small dot, never a big print */
+.mark{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:.1em;flex:none}
+.mark.f{background:var(--fourie)}
+.mark.m{background:var(--mapstone);box-shadow:inset 0 0 0 1px rgba(23,21,15,.45)}
+
+@media (max-width:560px){
+  .masthead .wide-only{display:none}
+  .masthead nav{gap:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}

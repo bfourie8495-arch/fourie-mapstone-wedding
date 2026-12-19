@@ -1,170 +1,122 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Captains · Fourie × Mapstone</title>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Captains’ room: Brendon &amp; Jess</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/arms-joined.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/board.css">
-<style>
-.login{max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:14px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
-.panel{display:grid;gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;min-width:0}
-.ev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:14px;align-items:start}
-.ev .ctrl{display:grid;gap:10px}
-.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.line input[type=number]{width:6.5rem}
-.line select{width:auto}
-.field{display:grid;gap:4px;min-width:0}
-.field label{font-weight:600;font-size:.9rem}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.picks{display:grid;gap:4px;max-height:420px;overflow:auto;padding-right:4px}
-.pick{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px}
-.pick:hover{background:var(--bg)}
-.pick input{width:18px;height:18px}
-.pick .n{flex:1;min-width:0}
-.warn{color:var(--err);font-size:.8rem;font-weight:600}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;z-index:10}
-.toast.err{background:var(--err)}
-.saved{color:var(--ok);font-weight:600;font-size:.88rem}
-@media (max-width:700px){.ev,.cols{grid-template-columns:1fr}}
-</style>
 </head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="shieldClip"><path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z"/></clipPath>
-  <symbol id="arms-f" viewBox="0 0 100 110">
-    <g clip-path="url(#shieldClip)">
-      <rect width="100" height="110" fill="#D9A63A"/>
-      <g transform="rotate(45 50 60)">
-        <rect x="-40" y="-40" width="12" height="200" fill="#142456"/><rect x="-16" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="8" y="-40" width="12" height="200" fill="#142456"/><rect x="32" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="56" y="-40" width="12" height="200" fill="#142456"/><rect x="80" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="104" y="-40" width="12" height="200" fill="#142456"/><rect x="128" y="-40" width="12" height="200" fill="#142456"/>
-      </g>
-      <rect x="0" y="0" width="100" height="32" fill="#ECE8DF"/>
-      <polygon points="50,9 52.6,13.2 57.5,12.5 56.2,17 60,20 56.2,23 57.5,27.5 52.6,26.8 50,31 47.4,26.8 42.5,27.5 43.8,23 40,20 43.8,17 42.5,12.5 47.4,13.2" fill="#B8322A"/>
-      <circle cx="50" cy="20" r="4.6" fill="#D2483D"/>
-    </g>
-    <path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z" fill="none" stroke="#142456" stroke-width="3"/>
-    <path d="M8 32H92" stroke="#142456" stroke-width="2"/>
-  </symbol>
-  <symbol id="fleur" viewBox="0 0 100 80">
-    <path d="M50 4C58 18 60 32 50 48C40 32 42 18 50 4Z"/>
-    <path d="M46 48C30 46 18 34 24 22C28 16 36 18 36 26C34 22 28 24 30 30C32 38 40 42 46 42Z"/>
-    <path d="M54 48C70 46 82 34 76 22C72 16 64 18 64 26C66 22 72 24 70 30C68 38 60 42 54 42Z"/>
-    <rect x="30" y="46" width="40" height="7" rx="2"/>
-    <path d="M44 53L40 70L50 63L60 70L56 53Z"/>
-  </symbol>
-  <symbol id="arms-m" viewBox="0 0 100 110">
-    <g clip-path="url(#shieldClip)">
-      <rect width="100" height="110" fill="#F2B705"/>
-      <path d="M0 76L50 38L100 76V94L50 56L0 94Z" fill="#17150F"/>
-      <polygon points="28,14 30.6,21.4 38.5,21.5 32.2,26.3 34.5,33.9 28,29.4 21.5,33.9 23.8,26.3 17.5,21.5 25.4,21.4" fill="#17150F"/>
-      <polygon points="72,14 74.6,21.4 82.5,21.5 76.2,26.3 78.5,33.9 72,29.4 65.5,33.9 67.8,26.3 61.5,21.5 69.4,21.4" fill="#17150F"/>
-      <svg x="34" y="66" width="32" height="26" viewBox="0 0 100 80" fill="#17150F"><use href="#fleur"/></svg>
-    </g>
-    <path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z" fill="none" stroke="#17150F" stroke-width="3"/>
-  </symbol>
-</defs></svg>
-<header class="top">
+<header class="masthead">
   <div class="wrap bar">
-    <a class="home" href="index.html">Fourie × Mapstone</a>
-    <nav><a href="index.html">Wedding</a><a href="leaderboard.html">Leaderboard</a><a href="captains.html" aria-current="page">Captains</a></nav>
+    <a class="home" href="index.html"><img src="assets/arms-joined.svg" alt="" width="20" height="23">Brendon &amp; Jess</a>
+    <nav aria-label="Site"><a class="wide-only" href="index.html">Wedding</a><a href="leaderboard.html">Scores</a><a href="captains.html" aria-current="page">Captains</a></nav>
   </div>
 </header>
 
-<main class="wrap stack">
-  <p class="demo" id="demo" hidden>Demo mode: changes stay in this browser only. The demo PIN is <strong>2028</strong>.</p>
+<main class="wrap board room">
+  <div class="head-row">
+    <h1 class="title">Captains’ room</h1>
+    <p class="who" id="who" hidden><span id="who-text"></span><button class="btn quiet small" id="logout" type="button">Log out</button></p>
+  </div>
+  <p class="notice" id="demo" hidden>Preview: changes stay in this browser. The preview PIN is 2028.</p>
 
-  <section id="login-view" class="stack">
-    <h2>Captains’ room</h2>
-    <form class="login" id="login">
-      <div class="field"><label for="pin">PIN</label><input type="password" id="pin" autocomplete="current-password" required></div>
-      <p class="hint">Captains and referees use the captains’ PIN. The couple’s PIN also unlocks players and the blackout.</p>
-      <p class="warn" id="login-err" role="alert" hidden></p>
-      <button class="btn" type="submit">Enter</button>
-    </form>
-  </section>
-
-  <section id="app" class="stack" hidden>
-    <div class="row-head">
-      <h2>Captains’ room</h2>
-      <div class="line"><span class="pill" id="role-pill"></span><button class="btn ghost" id="logout" type="button">Log out</button></div>
+  <form class="login" id="login" novalidate>
+    <div class="field">
+      <label for="pin">PIN</label>
+      <div class="row"><input type="password" id="pin" autocomplete="current-password" inputmode="numeric" aria-describedby="pin-hint login-err"><button class="btn" type="submit">Open</button></div>
     </div>
-    <div class="tabs" role="tablist">
-      <button class="chip on" data-tab="results" role="tab">Results</button>
-      <button class="chip" data-tab="squads" role="tab">Squads</button>
-      <button class="chip" data-tab="bonus" role="tab">Bonus points</button>
-      <button class="chip couple" data-tab="players" role="tab">Players</button>
-      <button class="chip couple" data-tab="settings" role="tab">Blackout</button>
-    </div>
+    <p class="hint" id="pin-hint">Captains and referees use the captains’ PIN. The couple’s PIN also opens the players list and the blackout.</p>
+    <p class="warn" id="login-err" role="alert" hidden></p>
+  </form>
 
-    <!-- RESULTS -->
-    <div class="panel" data-panel="results">
-      <p class="hint">Record each event once it’s over. Tap a winner to fill in the points, or type your own split. A Joker doubles that team’s points for this event.</p>
-      <div id="results" class="stack"></div>
+  <div id="app" hidden>
+    <div class="tabs" role="tablist" aria-label="Captains’ tools" id="tablist">
+      <button type="button" role="tab" id="tab-results" aria-controls="p-results" aria-selected="true">Results</button>
+      <button type="button" role="tab" id="tab-squads" aria-controls="p-squads" aria-selected="false" tabindex="-1">Squads</button>
+      <button type="button" role="tab" id="tab-bonus" aria-controls="p-bonus" aria-selected="false" tabindex="-1">Bonus points</button>
+      <button type="button" role="tab" id="tab-players" aria-controls="p-players" aria-selected="false" tabindex="-1" data-couple>Players</button>
+      <button type="button" role="tab" id="tab-blackout" aria-controls="p-blackout" aria-selected="false" tabindex="-1" data-couple>Blackout</button>
     </div>
 
-    <!-- SQUADS -->
-    <div class="panel" data-panel="squads" hidden>
-      <div class="card">
-        <div class="cols">
-          <div class="field"><label for="sq-event">Event</label><select id="sq-event"></select></div>
-          <div class="field"><label for="sq-q">Find a player</label><input type="search" id="sq-q"></div>
-        </div>
-        <p class="hint">Tick everyone playing this event. The number after each name is how many events they’re already in; aim for 2 to 4 each.</p>
-        <div class="cols">
-          <div class="stack"><h3><span class="dot df"></span>Fourie <span class="muted" id="sq-cf"></span></h3><div class="picks" id="sq-f"></div></div>
-          <div class="stack"><h3><span class="dot dm"></span>Mapstone <span class="muted" id="sq-cm"></span></h3><div class="picks" id="sq-m"></div></div>
-        </div>
-        <div class="line"><button class="btn" id="sq-save" type="button">Save squad</button><span class="saved" id="sq-saved" hidden>Saved</span></div>
+    <section class="panel" role="tabpanel" id="p-results" aria-labelledby="tab-results">
+      <div class="panel-head">
+        <p class="hint">Record each event once it’s over. Tap the winner to fill in the points, or type your own split. A Joker doubles that team’s points for that event.</p>
+        <p class="small muted" id="res-count"></p>
       </div>
-    </div>
+      <div id="results"></div>
+    </section>
 
-    <!-- BONUS -->
-    <div class="panel" data-panel="bonus" hidden>
-      <form class="card" id="bonus-form">
-        <h3>Give a player bonus points</h3>
-        <p class="hint">For individual feats like golden eggs stolen, quiz MVP or best costume. These count on the player leaderboard only, not the team total.</p>
-        <div class="cols">
-          <div class="field"><label for="b-player">Player</label><select id="b-player" required></select></div>
-          <div class="field"><label for="b-points">Points</label><input type="number" id="b-points" value="1" step="1" required></div>
+    <section class="panel" role="tabpanel" id="p-squads" aria-labelledby="tab-squads" hidden>
+      <div class="filters">
+        <div class="field"><label for="sq-event">Event</label><select id="sq-event"></select></div>
+        <div class="field"><label for="sq-q">Find a player</label><input type="search" id="sq-q" autocomplete="off"></div>
+      </div>
+      <p class="hint">Tick everyone playing this event. The number by each name is how many events they’re in so far. Aim for 2 to 4 each.</p>
+      <div class="two-col">
+        <div><h2 class="team-head"><i class="mark f"></i>Fourie <span class="muted" id="sq-cf"></span></h2><div class="picks" id="sq-f"></div></div>
+        <div><h2 class="team-head"><i class="mark m"></i>Mapstone <span class="muted" id="sq-cm"></span></h2><div class="picks" id="sq-m"></div></div>
+      </div>
+      <div class="sticky-save"><button class="btn" id="sq-save" type="button">Save squad</button><span class="small" id="sq-status" aria-live="polite"></span></div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="p-bonus" aria-labelledby="tab-bonus" hidden>
+      <form class="form-block" id="bonus-form" novalidate>
+        <h2 class="sub-h">Give bonus points</h2>
+        <p class="hint">For individual feats like stealing golden eggs, quiz MVP or best costume. They count on the player table only, not the team total.</p>
+        <div class="pair">
+          <div class="field"><label for="b-player">Player</label><select id="b-player"></select></div>
+          <div class="field"><label for="b-points">Points</label><input type="number" inputmode="numeric" id="b-points" value="1" step="1"></div>
         </div>
         <div class="field"><label for="b-reason">Reason</label><input type="text" id="b-reason" placeholder="Stole 2 golden eggs"></div>
-        <button class="btn" type="submit">Add points</button>
+        <div class="line"><button class="btn" type="submit">Add points</button></div>
       </form>
-      <div class="tbl"><table><thead><tr><th>Player</th><th>Team</th><th class="num">Points</th><th>Reason</th><th></th></tr></thead><tbody id="bonus-list"></tbody></table></div>
-    </div>
+      <div class="list-block">
+        <h2 class="sub-h">Given so far</h2>
+        <ul class="rows" id="bonus-list"></ul>
+      </div>
+    </section>
 
-    <!-- PLAYERS -->
-    <div class="panel" data-panel="players" hidden>
-      <form class="card" id="add-form">
-        <h3>Add players</h3>
-        <p class="hint">One per line: <code>Name, Team, Role, Number</code>. Team is Fourie or Mapstone (leave blank for officials). Role is player, captain or official. Number is optional.</p>
+    <section class="panel" role="tabpanel" id="p-players" aria-labelledby="tab-players" hidden>
+      <form class="form-block" id="add-form" novalidate>
+        <h2 class="sub-h">Add players</h2>
+        <p class="hint">One per line: name, team, role, number. Team is Fourie or Mapstone, or blank for officials and for friends still waiting for the draft. Role is player, captain or official. The number is optional.</p>
         <label class="sr" for="add-text">Players to add</label>
-        <textarea id="add-text" rows="6" placeholder="Thandi Fourie, Fourie, captain, 7&#10;James Mapstone, Mapstone, player, 23&#10;Sam Ref, , official"></textarea>
-        <button class="btn" type="submit">Add players</button>
+        <textarea id="add-text" rows="5" placeholder="Thandi Fourie, Fourie, captain, 7&#10;James Mapstone, Mapstone, player, 23&#10;Sam Ref, , official"></textarea>
+        <div class="line"><button class="btn" type="submit">Add players</button></div>
       </form>
-      <div class="tbl"><table><thead><tr><th>Name</th><th>Team</th><th>Role</th><th class="num">No.</th><th class="num">Events</th><th></th></tr></thead><tbody id="player-list"></tbody></table></div>
-    </div>
+      <div class="list-block">
+        <div class="list-head"><h2 class="sub-h">Everyone</h2><p class="small muted" id="pl-count"></p></div>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" data-f="" aria-pressed="true">Everyone</button><button type="button" data-f="Fourie" aria-pressed="false">Fourie</button><button type="button" data-f="Mapstone" aria-pressed="false">Mapstone</button><button type="button" data-f="none" aria-pressed="false">No team</button>
+          </div>
+          <label class="sr" for="pl-q">Find a player</label><input type="search" id="pl-q" placeholder="Find a player" autocomplete="off">
+        </div>
+        <ul class="rows" id="player-list"></ul>
+      </div>
+    </section>
 
-    <!-- SETTINGS -->
-    <div class="panel" data-panel="settings" hidden>
-      <div class="card">
-        <h3>Scoreboard blackout</h3>
-        <p id="bo-status"></p>
-        <p class="hint">While the blackout is on, results you record are saved but hidden from the public leaderboard, and individual bonus points are hidden too. You and the captains still see everything here. Plan: switch it on at Saturday 12:30.</p>
+    <section class="panel" role="tabpanel" id="p-blackout" aria-labelledby="tab-blackout" hidden>
+      <div class="form-block">
+        <p class="status" id="bo-status"></p>
+        <p class="hint">While the blackout is on, results you record are saved but hidden from the public scoreboard, and so are bonus points. You and the captains still see everything here. The plan is to switch it on at 12:30 on Saturday.</p>
         <div class="line"><button class="btn" id="bo-toggle" type="button"></button></div>
       </div>
-      <div class="card">
-        <h3>The reveal</h3>
-        <p class="hint">After the ceremony, reveal every sealed result on the public leaderboard and switch the blackout off.</p>
-        <div class="line"><button class="btn danger" id="reveal" type="button">Reveal all results</button><span class="warn" id="reveal-confirm" hidden>Tap again to confirm</span></div>
+      <div class="reveal-box">
+        <h2 class="sub-h">The reveal</h2>
+        <p class="hint">After the ceremony, show every sealed result on the scoreboard and switch the blackout off</p>
+        <p class="small" id="sealed-n"></p>
+        <div class="line"><button class="btn danger" id="reveal" type="button">Reveal all results</button></div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/config.js"></script>
 <script src="assets/guests.js"></script>
@@ -172,175 +124,266 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let pin = "", role = null, db = null, tab = "results";
+const DAY_NAMES = { Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
+let pin = "", role = null, db = null, playerFilter = "";
+const openEv = new Set();   // result rows a captain has open, kept open across refreshes
+const squadDraft = {};      // eventId -> Set of ticked player ids not saved yet
 
 function toast(msg, isErr) {
-  const t = $("toast"); t.textContent = msg; t.className = "toast" + (isErr ? " err" : ""); t.hidden = false;
-  clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 2600);
+  const t = $("toast");
+  t.textContent = msg; t.classList.toggle("err", !!isErr);
+  clearTimeout(toast.t); toast.t = setTimeout(() => (t.textContent = ""), 2800);
 }
-async function act(action, payload, okMsg) {
+function failMessage(err) {
+  return err instanceof TypeError ? "Couldn’t reach the Sheet. Check your signal and try again." : (err && err.message) || "That didn’t save. Try again.";
+}
+// Runs one action, reloads the state and redraws. The button that started it is disabled meanwhile.
+async function act(action, payload, okMsg, button) {
+  if (button) button.disabled = true;
   try {
     await Wedding.call(action, Object.assign({ pin }, payload));
     await refresh();
     if (okMsg) toast(okMsg);
     return true;
-  } catch (err) { toast(err.message, true); return false; }
+  } catch (err) { toast(failMessage(err), true); return false; }
+  finally { if (button && button.isConnected) button.disabled = false; }
 }
 async function refresh() { db = await Wedding.call("state", { pin }); render(); }
 const playerName = id => (db.players.find(p => p.id === id) || {}).name || "Removed player";
 const eventCounts = () => db.squads.reduce((m, s) => (m[s.playerId] = (m[s.playerId] || 0) + 1, m), {});
+const teamClass = t => t === "Fourie" ? "f" : t === "Mapstone" ? "m" : "";
+// A button that needs a second tap within four seconds before it acts.
+function armed(button, confirmText) {
+  if (button.dataset.armed) return true;
+  const label = button.textContent;
+  button.dataset.armed = "1"; button.textContent = confirmText;
+  setTimeout(() => { if (button.isConnected) { delete button.dataset.armed; button.textContent = label; } }, 4000);
+  return false;
+}
 
-// ---------- login ----------
+// ---------- sign in ----------
 $("demo").hidden = !Wedding.isDemo();
 $("login").addEventListener("submit", async e => {
   e.preventDefault();
-  const tryPin = $("pin").value.trim();
+  const tryPin = $("pin").value.trim(), err = $("login-err");
+  const fail = msg => { err.textContent = msg; err.hidden = false; $("pin").setAttribute("aria-invalid", "true"); $("pin").focus(); };
+  if (!tryPin) return fail("Enter the PIN");
   try {
     const out = await Wedding.call("login", { pin: tryPin });
-    if (!out.role) throw new Error("That PIN didn’t work.");
+    if (!out.role) return fail("That PIN didn’t work");
     pin = tryPin; role = out.role;
     try { sessionStorage.setItem("fm-pin", pin); } catch (_) {}
+    err.hidden = true; $("pin").removeAttribute("aria-invalid");
     await enter();
-  } catch (err) { $("login-err").textContent = err.message; $("login-err").hidden = false; }
+  } catch (e2) { fail(failMessage(e2)); }
 });
 $("logout").addEventListener("click", () => { try { sessionStorage.removeItem("fm-pin"); } catch (_) {} location.reload(); });
 async function enter() {
-  $("login-view").hidden = true; $("app").hidden = false;
-  $("role-pill").textContent = role === "couple" ? "Couple" : "Captain";
-  document.querySelectorAll(".chip.couple").forEach(b => (b.hidden = role !== "couple"));
+  $("login").hidden = true; $("app").hidden = false; $("who").hidden = false;
+  $("who-text").textContent = role === "couple" ? "Signed in as the couple" : "Signed in as a captain";
+  document.querySelectorAll("[data-couple]").forEach(t => (t.hidden = role !== "couple"));
   await refresh();
+  const first = document.querySelector('[role="tab"][aria-selected="true"]');
+  if (first) first.focus();
 }
 (async () => {
   let saved = ""; try { saved = sessionStorage.getItem("fm-pin") || ""; } catch (_) {}
-  if (!saved) return;
+  if (!saved) { $("pin").focus(); return; }
   try { const out = await Wedding.call("login", { pin: saved }); if (out.role) { pin = saved; role = out.role; await enter(); } } catch (_) {}
 })();
 
 // ---------- tabs ----------
-document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
-  tab = b.dataset.tab;
-  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll("[data-panel]").forEach(p => (p.hidden = p.dataset.panel !== tab));
-}));
-
-// ---------- render ----------
-function render() {
-  renderResults(); renderSquadOptions(); renderSquad(); renderBonus(); renderPlayers(); renderSettings();
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectTab(tab, focus) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+    $(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  if (focus) tab.focus();
 }
-
-function renderResults() {
-  const res = Object.fromEntries(db.results.map(r => [r.eventId, r]));
-  $("results").innerHTML = db.events.map(e => {
-    const r = res[e.id] || {};
-    const done = !!res[e.id];
-    return `<div class="card ev" data-ev="${esc(e.id)}" data-pts="${e.points}">
-      <div class="stack" style="gap:4px"><h3>${esc(e.name)}</h3><span class="muted">${esc(e.day)} · worth ${e.points}</span>
-        ${done ? `<span class="saved">Recorded${r.public === false ? " (sealed)" : ""}</span>` : '<span class="muted">Not recorded</span>'}</div>
-      <div class="ctrl">
-        <div class="line">
-          <button class="btn f" type="button" data-quick="F">Fourie win</button>
-          <button class="btn m" type="button" data-quick="M">Mapstone win</button>
-          <button class="btn ghost" type="button" data-quick="D">Draw</button>
-        </div>
-        <div class="line">
-          <label for="f-${esc(e.id)}">Fourie</label><input type="number" id="f-${esc(e.id)}" data-k="f" value="${done ? r.fouriePts : ""}" step="1">
-          <label for="m-${esc(e.id)}">Mapstone</label><input type="number" id="m-${esc(e.id)}" data-k="m" value="${done ? r.mapstonePts : ""}" step="1">
-          <label for="j-${esc(e.id)}">Joker</label>
-          <select id="j-${esc(e.id)}" data-k="j"><option value="">None</option><option ${r.joker === "Fourie" ? "selected" : ""}>Fourie</option><option ${r.joker === "Mapstone" ? "selected" : ""}>Mapstone</option></select>
-        </div>
-        <label class="sr" for="n-${esc(e.id)}">Note</label>
-        <input type="text" id="n-${esc(e.id)}" data-k="n" placeholder="Note (optional)" value="${esc(r.note || "")}">
-        <div class="line"><button class="btn" type="button" data-save>Save result</button>${done ? '<button class="btn danger" type="button" data-clear>Clear</button>' : ""}</div>
-      </div></div>`;
-  }).join("");
-}
-$("results").addEventListener("click", e => {
-  const card = e.target.closest("[data-ev]"); if (!card) return;
-  const id = card.dataset.ev, pts = +card.dataset.pts;
-  const f = card.querySelector('[data-k="f"]'), m = card.querySelector('[data-k="m"]');
-  const q = e.target.dataset.quick;
-  if (q) { f.value = q === "F" ? pts : q === "D" ? pts / 2 : 0; m.value = q === "M" ? pts : q === "D" ? pts / 2 : 0; return; }
-  if ("save" in e.target.dataset) {
-    if (f.value === "" && m.value === "") return toast("Pick a winner or enter points first.", true);
-    act("saveResult", { eventId: id, fouriePts: +f.value || 0, mapstonePts: +m.value || 0, joker: card.querySelector('[data-k="j"]').value, note: card.querySelector('[data-k="n"]').value }, "Result saved");
-  }
-  if ("clear" in e.target.dataset) act("saveResult", { eventId: id, clear: true }, "Result cleared");
+tabs.forEach(t => t.addEventListener("click", () => selectTab(t)));
+$("tablist").addEventListener("keydown", e => {
+  const shown = tabs.filter(t => !t.hidden), i = shown.indexOf(document.activeElement);
+  if (i < 0) return;
+  const j = { ArrowRight: (i + 1) % shown.length, ArrowLeft: (i - 1 + shown.length) % shown.length, Home: 0, End: shown.length - 1 }[e.key];
+  if (j === undefined) return;
+  e.preventDefault(); selectTab(shown[j], true);
 });
 
+// ---------- render ----------
+function render() { renderResults(); renderSquadOptions(); renderSquad(); renderBonus(); renderPlayers(); renderBlackout(); }
+
+function byDay(events) {
+  const days = [];
+  events.forEach(e => { let d = days.find(x => x.key === e.day); if (!d) days.push(d = { key: e.day, events: [] }); d.events.push(e); });
+  return days;
+}
+
+// ---------- results ----------
+function renderResults() {
+  const res = Object.fromEntries(db.results.map(r => [r.eventId, r]));
+  const done = db.events.filter(e => res[e.id]).length;
+  $("res-count").textContent = done + " of " + plural(db.events.length, "event") + " recorded";
+  $("results").innerHTML = byDay(db.events).map(d =>
+    `<section class="group" aria-labelledby="day-${esc(d.key)}"><h2 id="day-${esc(d.key)}">${esc(DAY_NAMES[d.key] || d.key)}</h2>`
+    + d.events.map(e => resultRow(e, res[e.id])).join("") + "</section>").join("");
+}
+function resultRow(e, r) {
+  const id = esc(e.id);
+  const notes = ["Worth " + (+e.points || 0)];
+  if (r && r.joker) notes.push(esc(r.joker) + " played their Joker");
+  if (r && r.public === false) notes.push("Sealed");
+  const state = r ? `Fourie ${r.fouriePts}, Mapstone ${r.mapstonePts}` : "Not recorded";
+  const joker = v => `<option${r && r.joker === v ? " selected" : ""}>${v}</option>`;
+  return `<details class="ev" data-ev="${id}" data-pts="${+e.points || 0}"${openEv.has(e.id) ? " open" : ""}>
+    <summary><span class="ev-title"><span class="ev-name">${esc(e.name)}</span><span class="sub">${notes.map(n => `<span>${n}</span>`).join("")}</span></span><span class="state${r ? " done" : ""}">${state}</span></summary>
+    <div class="ev-body">
+      <div class="quick" role="group" aria-label="Fill in the points">
+        <button class="btn f" type="button" data-quick="F">Fourie won</button><button class="btn m" type="button" data-quick="M">Mapstone won</button><button class="btn quiet" type="button" data-quick="D">Draw</button>
+      </div>
+      <div class="inputs">
+        <div class="field"><label for="f-${id}">Fourie points</label><input type="number" inputmode="numeric" step="1" id="f-${id}" data-k="f" value="${r ? esc(r.fouriePts) : ""}"></div>
+        <div class="field"><label for="m-${id}">Mapstone points</label><input type="number" inputmode="numeric" step="1" id="m-${id}" data-k="m" value="${r ? esc(r.mapstonePts) : ""}"></div>
+        <div class="field"><label for="j-${id}">Joker</label><select id="j-${id}" data-k="j"><option value="">None</option>${joker("Fourie")}${joker("Mapstone")}</select></div>
+      </div>
+      <div class="field"><label for="n-${id}">Note <span class="muted">(optional)</span></label><input type="text" id="n-${id}" data-k="n" value="${esc(r ? r.note : "")}"></div>
+      <div class="line"><button class="btn" type="button" data-save>Save result</button>${r ? '<button class="btn danger" type="button" data-clear>Clear result</button>' : ""}</div>
+    </div>
+  </details>`;
+}
+$("results").addEventListener("toggle", e => {
+  const row = e.target.closest && e.target.closest("[data-ev]");
+  if (row) row.open ? openEv.add(row.dataset.ev) : openEv.delete(row.dataset.ev);
+}, true);
+$("results").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const row = b.closest("[data-ev]"); if (!row) return;
+  const id = row.dataset.ev, pts = +row.dataset.pts;
+  const f = row.querySelector('[data-k="f"]'), m = row.querySelector('[data-k="m"]');
+  if (b.dataset.quick) {
+    const q = b.dataset.quick;
+    f.value = q === "F" ? pts : q === "D" ? pts / 2 : 0;
+    m.value = q === "M" ? pts : q === "D" ? pts / 2 : 0;
+    return;
+  }
+  if ("save" in b.dataset) {
+    if (f.value === "" && m.value === "") return toast("Pick a winner or type the points first", true);
+    const ok = await act("saveResult", { eventId: id, fouriePts: +f.value || 0, mapstonePts: +m.value || 0, joker: row.querySelector('[data-k="j"]').value, note: row.querySelector('[data-k="n"]').value }, "Result saved", b);
+    if (ok) { openEv.delete(id); renderResults(); }
+  }
+  if ("clear" in b.dataset) {
+    if (!armed(b, "Tap again to clear")) return;
+    if (await act("saveResult", { eventId: id, clear: true }, "Result cleared", b)) { openEv.delete(id); renderResults(); }
+  }
+});
+
+// ---------- squads ----------
 function renderSquadOptions() {
   const sel = $("sq-event"), cur = sel.value;
-  sel.innerHTML = db.events.map(e => `<option value="${esc(e.id)}">${esc(e.name)} (${esc(e.day)})</option>`).join("");
-  if (cur) sel.value = cur;
+  sel.innerHTML = byDay(db.events).map(d => `<optgroup label="${esc(DAY_NAMES[d.key] || d.key)}">`
+    + d.events.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("") + "</optgroup>").join("");
+  if (cur && db.events.some(e => e.id === cur)) sel.value = cur;
 }
+const savedSquad = ev => new Set(db.squads.filter(s => s.eventId === ev).map(s => s.playerId));
+const squadFor = ev => squadDraft[ev] || savedSquad(ev);
 function renderSquad() {
   const ev = $("sq-event").value, q = $("sq-q").value.trim().toLowerCase();
-  const inSquad = new Set(db.squads.filter(s => s.eventId === ev).map(s => s.playerId));
-  const counts = eventCounts();
-  const list = team => db.players.filter(p => p.team === team && (!q || p.name.toLowerCase().includes(q)))
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .map(p => { const n = counts[p.id] || 0; return `<label class="pick"><input type="checkbox" value="${esc(p.id)}" ${inSquad.has(p.id) ? "checked" : ""}><span class="n">${esc(p.name)}</span><span class="${n > 4 ? "warn" : "muted"}">${n}</span></label>`; }).join("")
-    || '<p class="muted">No players yet.</p>';
+  const picked = squadFor(ev), counts = eventCounts();
+  const list = team => {
+    const shown = db.players.filter(p => p.team === team && (!q || p.name.toLowerCase().includes(q))).sort((a, b) => a.name.localeCompare(b.name));
+    if (!shown.length) return `<p class="empty">${q ? "Nobody matches that search" : "No players on this team yet"}</p>`;
+    return shown.map(p => { const n = counts[p.id] || 0;
+      return `<label class="pick"><input type="checkbox" value="${esc(p.id)}"${picked.has(p.id) ? " checked" : ""}><span class="n">${esc(p.name)}</span><span class="c${n > 4 ? " over" : ""}" title="Events so far">${n}</span></label>`; }).join("");
+  };
   $("sq-f").innerHTML = list("Fourie"); $("sq-m").innerHTML = list("Mapstone");
-  updateSquadCounts(); $("sq-saved").hidden = true;
+  updateSquadHead();
 }
-function updateSquadCounts() {
-  $("sq-cf").textContent = "(" + $("sq-f").querySelectorAll("input:checked").length + " picked)";
-  $("sq-cm").textContent = "(" + $("sq-m").querySelectorAll("input:checked").length + " picked)";
+function updateSquadHead() {
+  const ev = $("sq-event").value, picked = squadFor(ev);
+  const teamOf = Object.fromEntries(db.players.map(p => [p.id, p.team]));
+  const n = team => [...picked].filter(id => teamOf[id] === team).length;
+  $("sq-cf").textContent = n("Fourie") + " picked"; $("sq-cm").textContent = n("Mapstone") + " picked";
+  $("sq-status").textContent = squadDraft[ev] ? "Not saved yet" : "";
 }
 $("sq-event").addEventListener("change", renderSquad);
 $("sq-q").addEventListener("input", renderSquad);
-["sq-f", "sq-m"].forEach(id => $(id).addEventListener("change", () => { updateSquadCounts(); $("sq-saved").hidden = true; }));
-$("sq-save").addEventListener("click", async () => {
+["sq-f", "sq-m"].forEach(id => $(id).addEventListener("change", e => {
   const ev = $("sq-event").value;
-  // Players hidden by the search box keep their current squad status.
-  const visible = new Set([...document.querySelectorAll("#sq-f input, #sq-m input")].map(i => i.value));
-  const kept = db.squads.filter(s => s.eventId === ev && !visible.has(s.playerId)).map(s => s.playerId);
-  const picked = [...document.querySelectorAll("#sq-f input:checked, #sq-m input:checked")].map(i => i.value);
-  if (await act("saveSquad", { eventId: ev, playerIds: kept.concat(picked) }, "Squad saved")) $("sq-saved").hidden = false;
+  if (!squadDraft[ev]) squadDraft[ev] = savedSquad(ev);
+  e.target.checked ? squadDraft[ev].add(e.target.value) : squadDraft[ev].delete(e.target.value);
+  updateSquadHead();
+}));
+$("sq-save").addEventListener("click", async e => {
+  const ev = $("sq-event").value;
+  // Players hidden by the search keep their ticks, because the draft holds the whole squad.
+  const ids = [...squadFor(ev)];
+  if (await act("saveSquad", { eventId: ev, playerIds: ids }, "Squad saved", e.currentTarget)) {
+    delete squadDraft[ev]; renderSquad(); $("sq-status").textContent = "Saved";
+  }
 });
+addEventListener("beforeunload", e => { if (Object.keys(squadDraft).length) { e.preventDefault(); e.returnValue = ""; } });
 
+// ---------- bonus points ----------
 function renderBonus() {
   const sel = $("b-player"), cur = sel.value;
-  sel.innerHTML = '<option value="">Choose a player</option>' + db.players.filter(p => p.team).sort((a, b) => a.name.localeCompare(b.name))
-    .map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.team)})</option>`).join("");
+  const group = team => `<optgroup label="${team}">` + db.players.filter(p => p.team === team).sort((a, b) => a.name.localeCompare(b.name))
+    .map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("") + "</optgroup>";
+  sel.innerHTML = '<option value="">Choose a player</option>' + group("Fourie") + group("Mapstone");
   if (cur) sel.value = cur;
   $("bonus-list").innerHTML = db.bonuses.length ? db.bonuses.slice().reverse().map(b => {
     const p = db.players.find(x => x.id === b.playerId) || {};
-    return `<tr><td>${esc(playerName(b.playerId))}</td><td>${esc(p.team || "")}</td><td class="num">${b.points}</td><td>${esc(b.reason)}</td><td class="num"><button class="btn ghost" type="button" data-del-bonus="${esc(b.id)}">Remove</button></td></tr>`;
-  }).join("") : '<tr><td colspan="5" class="muted">No bonus points yet.</td></tr>';
+    const pts = +b.points || 0;
+    return `<li class="list-row bonus-row"><span class="who-name"><i class="mark ${teamClass(p.team)}"></i>${esc(playerName(b.playerId))}</span>`
+      + `<span class="num pts-cell">${pts > 0 ? "+" + pts : pts}</span><span class="meta">${esc(b.reason) || "No reason given"}</span>`
+      + `<button class="btn quiet small" type="button" data-del-bonus="${esc(b.id)}">Remove</button></li>`;
+  }).join("") : '<li class="empty">No bonus points yet</li>';
 }
-$("bonus-form").addEventListener("submit", e => {
+$("bonus-form").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!$("b-player").value) return toast("Choose a player first.", true);
-  act("addBonus", { playerId: $("b-player").value, points: +$("b-points").value || 0, reason: $("b-reason").value }, "Points added")
-    .then(ok => { if (ok) $("b-reason").value = ""; });
+  if (!$("b-player").value) { $("b-player").focus(); return toast("Choose a player first", true); }
+  const ok = await act("addBonus", { playerId: $("b-player").value, points: +$("b-points").value || 0, reason: $("b-reason").value }, "Points added", e.submitter);
+  if (ok) $("b-reason").value = "";
 });
-$("bonus-list").addEventListener("click", e => { const id = e.target.dataset.delBonus; if (id) act("deleteBonus", { id }, "Removed"); });
+$("bonus-list").addEventListener("click", e => {
+  const b = e.target.closest("[data-del-bonus]");
+  if (b && armed(b, "Tap again to remove")) act("deleteBonus", { id: b.dataset.delBonus }, "Points removed", b);
+});
 
+// ---------- players (couple only) ----------
 function renderPlayers() {
   if (role !== "couple") return;
-  const counts = eventCounts();
-  const opt = (v, cur, label) => `<option value="${v}" ${v === cur ? "selected" : ""}>${label || v || "None"}</option>`;
-  $("player-list").innerHTML = db.players.length ? db.players.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => `<tr data-pid="${esc(p.id)}">
-    <td>${esc(p.name)}</td>
-    <td><label class="sr" for="pt-${esc(p.id)}">Team</label><select id="pt-${esc(p.id)}" data-field="team">${opt("Fourie", p.team)}${opt("Mapstone", p.team)}${opt("", p.team, "No team")}</select></td>
-    <td><label class="sr" for="pr-${esc(p.id)}">Role</label><select id="pr-${esc(p.id)}" data-field="role">${opt("player", p.role, "Player")}${opt("captain", p.role, "Captain")}${opt("official", p.role, "Official")}</select></td>
-    <td class="num">${esc(p.number)}</td><td class="num">${counts[p.id] || 0}</td>
-    <td class="num"><button class="btn danger" type="button" data-del-player>Remove</button></td></tr>`).join("")
-    : '<tr><td colspan="6" class="muted">No players yet. Add them above.</td></tr>';
+  const counts = eventCounts(), q = $("pl-q").value.trim().toLowerCase();
+  const nF = db.players.filter(p => p.team === "Fourie").length, nM = db.players.filter(p => p.team === "Mapstone").length;
+  $("pl-count").textContent = `${plural(db.players.length, "person").replace("persons", "people")}: ${nF} Fourie, ${nM} Mapstone, ${db.players.length - nF - nM} without a team`;
+  const opt = (v, cur, label) => `<option value="${v}"${v === (cur || "") ? " selected" : ""}>${label}</option>`;
+  const rows = db.players
+    .filter(p => !playerFilter || (playerFilter === "none" ? !Wedding.TEAMS.includes(p.team) : p.team === playerFilter))
+    .filter(p => !q || p.name.toLowerCase().includes(q))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  $("player-list").innerHTML = rows.length ? rows.map(p => {
+    const id = esc(p.id), meta = [p.number ? "No. " + esc(p.number) : "", "in " + plural(counts[p.id] || 0, "event")].filter(Boolean).join(", ");
+    return `<li class="list-row" data-pid="${id}"><span class="who-name"><i class="mark ${teamClass(p.team)}"></i>${esc(p.name)}</span><span class="meta">${meta}</span>`
+      + `<span class="field"><label class="sr" for="pt-${id}">Team for ${esc(p.name)}</label><select id="pt-${id}" data-field="team">${opt("Fourie", p.team, "Fourie")}${opt("Mapstone", p.team, "Mapstone")}${opt("", p.team, "No team")}</select></span>`
+      + `<span class="field"><label class="sr" for="pr-${id}">Role for ${esc(p.name)}</label><select id="pr-${id}" data-field="role">${opt("player", p.role, "Player")}${opt("captain", p.role, "Captain")}${opt("official", p.role, "Official")}</select></span>`
+      + `<button class="btn danger small" type="button" data-del-player>Remove</button></li>`;
+  }).join("") : `<li class="empty">${db.players.length ? "Nobody matches" : "No players yet. Add them above."}</li>`;
 }
+document.querySelectorAll("#p-players .seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#p-players .seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  playerFilter = b.dataset.f; renderPlayers();
+}));
+$("pl-q").addEventListener("input", renderPlayers);
 $("player-list").addEventListener("change", e => {
-  const tr = e.target.closest("[data-pid]"); const f = e.target.dataset.field;
-  if (tr && f) act("updatePlayer", { player: { id: tr.dataset.pid, [f]: e.target.value } }, "Saved");
+  const row = e.target.closest("[data-pid]"), field = e.target.dataset.field;
+  if (row && field) act("updatePlayer", { player: { id: row.dataset.pid, [field]: e.target.value } }, "Saved");
 });
 $("player-list").addEventListener("click", e => {
-  if (!("delPlayer" in e.target.dataset)) return;
-  const tr = e.target.closest("[data-pid]");
-  if (e.target.dataset.armed) return act("deletePlayer", { id: tr.dataset.pid }, "Player removed");
-  e.target.dataset.armed = "1"; e.target.textContent = "Tap to confirm";
-  setTimeout(() => { if (e.target.isConnected) { delete e.target.dataset.armed; e.target.textContent = "Remove"; } }, 4000);
+  const b = e.target.closest("[data-del-player]");
+  if (b && armed(b, "Tap again to remove")) act("deletePlayer", { id: b.closest("[data-pid]").dataset.pid }, "Player removed", b);
 });
-$("add-form").addEventListener("submit", e => {
+$("add-form").addEventListener("submit", async e => {
   e.preventDefault();
   const players = $("add-text").value.split("\n").map(l => l.split(",").map(s => s.trim())).filter(a => a[0])
     .map(([name, team = "", r = "player", number = ""]) => {
@@ -348,21 +391,26 @@ $("add-form").addEventListener("submit", e => {
       const rl = ["player", "captain", "official"].includes(r.toLowerCase()) ? r.toLowerCase() : "player";
       return { name, team: t, role: rl, number };
     });
-  if (!players.length) return toast("Add at least one name.", true);
-  act("addPlayers", { players }, players.length + " added").then(ok => { if (ok) $("add-text").value = ""; });
+  if (!players.length) { $("add-text").focus(); return toast("Add at least one name", true); }
+  if (await act("addPlayers", { players }, plural(players.length, "player") + " added", e.submitter)) $("add-text").value = "";
 });
 
-function renderSettings() {
+// ---------- blackout (couple only) ----------
+function renderBlackout() {
   if (role !== "couple") return;
-  const on = db.settings.blackout;
-  $("bo-status").innerHTML = on ? "<strong>The blackout is ON.</strong> The public leaderboard is frozen." : "<strong>The blackout is off.</strong> Results show on the public leaderboard as soon as they’re saved.";
-  $("bo-toggle").textContent = on ? "Switch blackout off" : "Switch blackout on";
+  const on = !!db.settings.blackout, sealed = db.results.filter(r => r.public === false).length;
+  $("bo-status").innerHTML = on ? "<b>The blackout is on.</b> The public scoreboard is frozen, and new results stay sealed until the reveal."
+    : "<b>The blackout is off.</b> Results show on the scoreboard as soon as they’re saved.";
+  $("bo-toggle").textContent = on ? "Switch the blackout off" : "Switch the blackout on";
+  $("sealed-n").textContent = !sealed ? "No results are sealed" : sealed === 1 ? "1 result is sealed" : sealed + " results are sealed";
 }
-$("bo-toggle").addEventListener("click", () => act("setBlackout", { on: !db.settings.blackout }, "Blackout updated"));
-$("reveal").addEventListener("click", () => {
-  const c = $("reveal-confirm");
-  if (c.hidden) { c.hidden = false; setTimeout(() => (c.hidden = true), 4000); return; }
-  c.hidden = true; act("revealAll", {}, "All results revealed");
+$("bo-toggle").addEventListener("click", e => {
+  const on = !db.settings.blackout;
+  act("setBlackout", { on }, on ? "Blackout on" : "Blackout off", e.currentTarget);
+});
+$("reveal").addEventListener("click", e => {
+  const b = e.currentTarget;
+  if (armed(b, "Tap again to reveal")) act("revealAll", {}, "All results revealed", b);
 });
 </script>
 </body></html>
