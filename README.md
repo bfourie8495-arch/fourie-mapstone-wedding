@@ -35,3 +35,12 @@ If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → 
 ## Security note
 
 The PINs are a light lock suited to a wedding, not a bank. Use PINs that aren't easy to guess and change them in Script properties if one leaks.
+
+## Design
+
+- **The look:** Underberg in May, on card stock. Text is indigo ink, the one accent is the gold of the winter grass, and the team colours (Fourie ink blue and gold, Mapstone gold and black) appear only where a team is meant: the scoreboard, results and small marks.
+- **Type:** Libre Caslon Text for the words people read, Archivo for times, scores, buttons and forms, at weights 400 and 500.
+- **Watercolours:** `assets/scenes/` holds paintings made from the couple's own Underberg photos: `valley.webp` behind the headline on wide screens, `valley-band.webp` under it on phones and tablets, and one painting for each day of the weekend. They are painted on white and blended onto the page with `mix-blend-mode: multiply`, so a scanned hand painting on white paper can replace any of them at the same proportions.
+- **Styles:** `assets/site.css` is shared by every page; `assets/board.css` adds the scoreboard and captains' room, which follow the phone's light or dark setting.
+- **Link preview:** `assets/share.jpg`, 1200 by 630.
+- The redesign followed the unslop process by Damir Sokolovsky ([@heydamir](https://x.com/heydamir)), CC BY 4.0.

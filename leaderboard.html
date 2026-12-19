@@ -1,95 +1,64 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Leaderboard · Fourie × Mapstone</title>
+<html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scores: Fourie or Mapstone</title>
+<meta name="description" content="Live scores for the Fourie and Mapstone wedding weekend.">
+<meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D14" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/arms-joined.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..600&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/board.css">
 </head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <clipPath id="shieldClip"><path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z"/></clipPath>
-  <symbol id="arms-f" viewBox="0 0 100 110">
-    <g clip-path="url(#shieldClip)">
-      <rect width="100" height="110" fill="#D9A63A"/>
-      <g transform="rotate(45 50 60)">
-        <rect x="-40" y="-40" width="12" height="200" fill="#142456"/><rect x="-16" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="8" y="-40" width="12" height="200" fill="#142456"/><rect x="32" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="56" y="-40" width="12" height="200" fill="#142456"/><rect x="80" y="-40" width="12" height="200" fill="#142456"/>
-        <rect x="104" y="-40" width="12" height="200" fill="#142456"/><rect x="128" y="-40" width="12" height="200" fill="#142456"/>
-      </g>
-      <rect x="0" y="0" width="100" height="32" fill="#ECE8DF"/>
-      <polygon points="50,9 52.6,13.2 57.5,12.5 56.2,17 60,20 56.2,23 57.5,27.5 52.6,26.8 50,31 47.4,26.8 42.5,27.5 43.8,23 40,20 43.8,17 42.5,12.5 47.4,13.2" fill="#B8322A"/>
-      <circle cx="50" cy="20" r="4.6" fill="#D2483D"/>
-    </g>
-    <path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z" fill="none" stroke="#142456" stroke-width="3"/>
-    <path d="M8 32H92" stroke="#142456" stroke-width="2"/>
-  </symbol>
-  <symbol id="fleur" viewBox="0 0 100 80">
-    <path d="M50 4C58 18 60 32 50 48C40 32 42 18 50 4Z"/>
-    <path d="M46 48C30 46 18 34 24 22C28 16 36 18 36 26C34 22 28 24 30 30C32 38 40 42 46 42Z"/>
-    <path d="M54 48C70 46 82 34 76 22C72 16 64 18 64 26C66 22 72 24 70 30C68 38 60 42 54 42Z"/>
-    <rect x="30" y="46" width="40" height="7" rx="2"/>
-    <path d="M44 53L40 70L50 63L60 70L56 53Z"/>
-  </symbol>
-  <symbol id="arms-m" viewBox="0 0 100 110">
-    <g clip-path="url(#shieldClip)">
-      <rect width="100" height="110" fill="#F2B705"/>
-      <path d="M0 76L50 38L100 76V94L50 56L0 94Z" fill="#17150F"/>
-      <polygon points="28,14 30.6,21.4 38.5,21.5 32.2,26.3 34.5,33.9 28,29.4 21.5,33.9 23.8,26.3 17.5,21.5 25.4,21.4" fill="#17150F"/>
-      <polygon points="72,14 74.6,21.4 82.5,21.5 76.2,26.3 78.5,33.9 72,29.4 65.5,33.9 67.8,26.3 61.5,21.5 69.4,21.4" fill="#17150F"/>
-      <svg x="34" y="66" width="32" height="26" viewBox="0 0 100 80" fill="#17150F"><use href="#fleur"/></svg>
-    </g>
-    <path d="M8 6H92V50C92 78 74 98 50 106C26 98 8 78 8 50Z" fill="none" stroke="#17150F" stroke-width="3"/>
-  </symbol>
-</defs></svg>
-<header class="top">
+<header class="masthead">
   <div class="wrap bar">
-    <a class="home" href="index.html">Fourie × Mapstone</a>
-    <nav><a href="index.html">Wedding</a><a href="leaderboard.html" aria-current="page">Leaderboard</a><a href="captains.html">Captains</a></nav>
+    <a class="home" href="index.html"><img src="assets/arms-joined.svg" alt="" width="20" height="23">Brendon &amp; Jess</a>
+    <nav aria-label="Site"><a class="wide-only" href="index.html">Wedding</a><a href="leaderboard.html" aria-current="page">Scores</a><a href="captains.html">Captains</a></nav>
   </div>
 </header>
 
-<main class="wrap stack">
-  <p class="demo" id="demo" hidden>Preview: the names are our real guest list, but the scores are examples until the Google Sheet is connected.</p>
-
-  <section class="score" aria-label="Team totals">
-    <div class="team f"><svg viewBox="0 0 100 110" aria-hidden="true"><use href="#arms-f"/></svg><span class="tname">Fourie</span><span class="pts" id="t-f">0</span></div>
-    <div class="midcol"><span class="vs">VS</span><span class="of" id="of">of 145</span></div>
-    <div class="team m"><svg viewBox="0 0 100 110" aria-hidden="true"><use href="#arms-m"/></svg><span class="tname">Mapstone</span><span class="pts" id="t-m">0</span></div>
+<main class="wrap board">
+  <section aria-labelledby="title">
+    <div class="head-row"><h1 class="title" id="title">Scores</h1><p class="small muted" id="updated" aria-live="polite">Loading the scores…</p></div>
+    <p class="notice" id="demo" hidden>Preview: the names are the real guest list, but the scores are examples until the Google Sheet is connected</p>
+    <div class="score" id="score">
+      <div class="side f"><span class="name"><img src="assets/arms-fourie.svg" alt="" width="24" height="28">Fourie</span><span class="pts" id="t-f">0</span></div>
+      <div class="side m"><span class="name">Mapstone<img src="assets/arms-mapstone.svg" alt="" width="24" height="28"></span><span class="pts" id="t-m">0</span></div>
+      <p class="seal" id="seal" hidden><span class="blank" aria-hidden="true"></span>Sealed until the ceremony</p>
+    </div>
+    <div class="score-line"><b id="lead">No results yet</b><span class="muted" id="left"></span></div>
+    <p class="dark-note" id="dark" hidden>The scoreboard has gone dark. Anything recorded from here on stays sealed until the ceremony on Sunday, when the officiant says the winning surname.</p>
   </section>
-  <div class="tug" aria-hidden="true"><i id="tug-f"></i><i id="tug-m"></i></div>
-  <p class="dark" id="dark" hidden>The scoreboard has gone dark. Results from here on are sealed until the ceremony on Sunday, when the officiant reveals the winning surname.</p>
 
-  <section class="stack">
-    <h2>Event by event</h2>
-    <div class="tbl"><table>
-      <thead><tr><th>Event</th><th>Day</th><th class="num">Worth</th><th class="num">Fourie</th><th class="num">Mapstone</th><th>Result</th></tr></thead>
+  <section aria-labelledby="ev-h">
+    <h2 id="ev-h">Event by event</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Event</th><th scope="col" class="num">Fourie</th><th scope="col" class="num">Mapstone</th></tr></thead>
       <tbody id="events"></tbody>
     </table></div>
   </section>
 
-  <section class="stack">
-    <div class="row-head">
-      <h2>Player leaderboard</h2>
-      <div class="filters" role="group" aria-label="Filter players">
-        <button type="button" class="chip on" data-team="">All</button>
-        <button type="button" class="chip" data-team="Fourie">Fourie</button>
-        <button type="button" class="chip" data-team="Mapstone">Mapstone</button>
+  <section aria-labelledby="pl-h">
+    <h2 id="pl-h">Players</h2>
+    <p class="hint">Players earn their team’s points for every event they play in, plus bonus points for things like stealing golden eggs. Bonus points don’t count towards the team total.</p>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Show players from">
+        <button type="button" data-team="" aria-pressed="true">Everyone</button><button type="button" data-team="Fourie" aria-pressed="false">Fourie</button><button type="button" data-team="Mapstone" aria-pressed="false">Mapstone</button>
       </div>
+      <label class="sr" for="q">Find a player</label><input id="q" type="search" placeholder="Find a player" autocomplete="off">
     </div>
-    <p class="hint">Players earn their team’s points for every event they played in, plus individual bonus points (like golden eggs stolen). Bonus points don’t count toward the team total.</p>
-    <label class="sr" for="q">Search players</label>
-    <input id="q" type="search" placeholder="Find a player">
-    <div class="tbl"><table>
-      <thead><tr><th class="num">#</th><th>Player</th><th>Team</th><th class="num">Events</th><th class="num">Bonus</th><th class="num">Points</th></tr></thead>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col" class="num rank" aria-label="Rank">#</th><th scope="col">Player</th><th scope="col" class="wide">Team</th><th scope="col" class="num wide">Events</th><th scope="col" class="num wide">Bonus</th><th scope="col" class="num">Points</th></tr></thead>
       <tbody id="players"></tbody>
     </table></div>
   </section>
-  <section class="stack" id="draft-wrap" hidden>
-    <h2>Waiting for the draft</h2>
-    <p class="hint">Family plays for its own surname. Everyone else gets picked by the captains on Draft Night, so these <span id="draft-n"></span> players don’t have a team yet.</p>
-    <ul class="draft" id="draft"></ul>
+
+  <section id="draft-wrap" aria-labelledby="dr-h" hidden>
+    <h2 id="dr-h">Waiting for the draft</h2>
+    <p class="hint">Family plays for its own surname. Friends are picked by the captains on Draft Night, so these <span id="draft-n"></span> people don’t have a team yet.</p>
+    <ul class="names" id="draft"></ul>
   </section>
-  <p class="hint" id="updated"></p>
 </main>
 
 <script src="assets/config.js"></script>
@@ -97,38 +66,75 @@
 <script src="assets/store.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+const DAY_NAMES = { Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
 let state = null, filterTeam = "";
 
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const plural = (n, word) => n + " " + word + (n === 1 ? "" : "s");
 
 function render() {
   if (!state) return;
   const c = Wedding.compute(state);
-  $("t-f").textContent = c.totals.Fourie;
-  $("t-m").textContent = c.totals.Mapstone;
-  $("of").textContent = "of " + c.maxPoints;
-  const sum = c.totals.Fourie + c.totals.Mapstone;
-  $("tug-f").style.flex = sum ? c.totals.Fourie : 1;
-  $("tug-m").style.flex = sum ? c.totals.Mapstone : 1;
-  $("dark").hidden = !state.settings.blackout;
+  const F = c.totals.Fourie, M = c.totals.Mapstone;
+  const sealed = !!state.settings.blackout;
 
-  $("events").innerHTML = state.events.map(e => {
-    const r = c.byEvent[e.id];
-    let result = '<span class="muted">Not played yet</span>';
-    if (r) {
-      const w = r.Fourie > r.Mapstone ? "Fourie" : r.Mapstone > r.Fourie ? "Mapstone" : "";
-      result = w ? `<span class="pill ${w === "Fourie" ? "pf" : "pm"}">${w} win</span>` : '<span class="pill">Shared</span>';
-      if (r.raw.joker) result += ` <span class="pill joker">${esc(r.raw.joker)} Joker ×2</span>`;
-    } else if (state.settings.blackout) {
-      result = '<span class="muted">Sealed</span>';
-    }
-    return `<tr><td>${esc(e.name)}</td><td>${esc(e.day)}</td><td class="num">${e.points}</td><td class="num">${r ? r.Fourie : "–"}</td><td class="num">${r ? r.Mapstone : "–"}</td><td>${result}</td></tr>`;
-  }).join("");
+  // Team totals
+  $("t-f").textContent = F;
+  $("t-m").textContent = M;
+  $("score").classList.toggle("sealed", sealed);
+  $("seal").hidden = !sealed;
+  $("dark").hidden = !sealed;
+  const played = state.events.filter(e => c.byEvent[e.id]).length;
+  const toPlay = state.events.filter(e => !c.byEvent[e.id]).reduce((s, e) => s + (+e.points || 0), 0);
+  $("lead").textContent = !played ? "No results yet" : F === M ? "Level on " + F : (F > M ? "Fourie" : "Mapstone") + " lead by " + Math.abs(F - M);
+  $("left").textContent = !played ? c.maxPoints + " points to play for"
+    : !toPlay ? "Every event is in"
+    : toPlay + " of the " + c.maxPoints + " points " + (sealed ? "are sealed or still to play" : "are still to play");
 
+  // Event by event, grouped by day
+  const days = [];
+  state.events.forEach(e => { let d = days.find(x => x.key === e.day); if (!d) days.push(d = { key: e.day, events: [] }); d.events.push(e); });
+  $("events").innerHTML = days.map(d =>
+    `<tr class="day"><th colspan="3" scope="colgroup">${esc(DAY_NAMES[d.key] || d.key)}</th></tr>` +
+    d.events.map(e => {
+      const r = c.byEvent[e.id];
+      const notes = ["Worth " + e.points];
+      let f = "–", m = "–";
+      if (r) {
+        const w = r.Fourie > r.Mapstone ? "f" : r.Mapstone > r.Fourie ? "m" : "";
+        f = w === "f" ? `<b class="win f">${r.Fourie}</b>` : String(r.Fourie);
+        m = w === "m" ? `<b class="win m">${r.Mapstone}</b>` : String(r.Mapstone);
+        if (!w) notes.push("Shared");
+        if (r.raw.joker) notes.push(esc(r.raw.joker) + " played their Joker, so their points doubled");
+      } else {
+        notes.push(sealed ? "Sealed until Sunday" : "Not played yet");
+      }
+      return `<tr><td><span class="ev-name">${esc(e.name)}</span><span class="sub">${notes.map(n => `<span>${n}</span>`).join("")}</span></td><td class="num">${f}</td><td class="num">${m}</td></tr>`;
+    }).join("")
+  ).join("");
+
+  // Players. Ranks are worked out across everyone, so a rank means the same in every filter.
+  // Joint places get "=", and nobody is ranked until they have points.
+  const rankOf = new Map(), sameScore = {};
+  let prev = null, place = 0;
+  c.playerRows.forEach((r, i) => {
+    if (r.points !== prev) { place = i + 1; prev = r.points; }
+    rankOf.set(r.player.id, place);
+    sameScore[r.points] = (sameScore[r.points] || 0) + 1;
+  });
   const q = $("q").value.trim().toLowerCase();
   const rows = c.playerRows.filter(r => (!filterTeam || r.player.team === filterTeam) && (!q || r.player.name.toLowerCase().includes(q)));
-  $("players").innerHTML = rows.length ? rows.map((r, i) => `<tr><td class="num">${i + 1}</td><td>${esc(r.player.name)}${r.player.role === "captain" ? ' <span class="pill">Captain</span>' : ""}</td><td><span class="dot ${r.player.team === "Fourie" ? "df" : "dm"}"></span>${esc(r.player.team)}</td><td class="num">${r.events}</td><td class="num">${r.bonus}</td><td class="num strong">${r.points}</td></tr>`).join("")
-    : `<tr><td colspan="6" class="muted">${c.playerRows.length ? "No players match." : "Players appear here once the couple adds them on the Captains page."}</td></tr>`;
+  $("players").innerHTML = rows.length ? rows.map(r => {
+    const p = r.player, t = p.team === "Fourie" ? "f" : "m";
+    const rank = r.points > 0 ? (sameScore[r.points] > 1 ? "=" : "") + rankOf.get(p.id) : "–";
+    const captain = p.role === "captain" ? '<span class="tag">Captain</span>' : "";
+    return `<tr><td class="num rank">${rank}</td>`
+      + `<td><span class="ev-name">${esc(p.name)}${captain}</span><span class="sub only-narrow"><span><i class="mark ${t}"></i>${esc(p.team)}</span><span>${plural(r.events, "event")}</span>${r.bonus ? `<span>${r.bonus} bonus</span>` : ""}</span></td>`
+      + `<td class="wide"><i class="mark ${t}"></i>${esc(p.team)}</td><td class="num wide">${r.events}</td><td class="num wide">${r.bonus}</td><td class="num pts-cell">${r.points}</td></tr>`;
+  }).join("")
+    : `<tr><td colspan="6" class="empty">${c.playerRows.length ? "Nobody matches that search" : "Players appear here once the couple adds them in the captains’ room"}</td></tr>`;
+
+  // Friends still waiting to be drafted
   const undrafted = state.players.filter(p => !Wedding.TEAMS.includes(p.team) && p.role !== "official")
     .filter(p => !q || p.name.toLowerCase().includes(q))
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -140,17 +146,18 @@ function render() {
 async function load() {
   try {
     state = await Wedding.call("state");
-    $("updated").textContent = "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ". Refreshes every minute.";
+    $("updated").textContent = "Updated at " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + ", refreshes every minute";
     render();
   } catch (err) {
-    $("updated").textContent = "Couldn’t load the scores just now. Trying again in a minute.";
+    $("updated").textContent = "Couldn’t load the scores. Trying again in a minute.";
   }
 }
 
 $("demo").hidden = !Wedding.isDemo();
-document.querySelectorAll(".chip[data-team]").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".chip[data-team]").forEach(x => x.classList.toggle("on", x === b));
-  filterTeam = b.dataset.team; render();
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  filterTeam = b.dataset.team;
+  render();
 }));
 $("q").addEventListener("input", render);
 load();
